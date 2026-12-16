@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1250">
+<title>Petualangan Juz 30</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/amiri-quran@5/400.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Nunito:wght@600;800;900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/scheherazade-new@5/400.css">
+<style>
+:root{
+  --bg1:#2a1250; --bg2:#461a6b; --panel:rgba(255,255,255,.08); --panel2:rgba(0,0,0,.25);
+  --purple:#8854c0; --purple-d:#6a3aa2;
+  --a1:#2d70ae; --a1d:#1f5288; --a2:#2e9ca0; --a2d:#1f7377; --a3:#efa929; --a3d:#c2851a; --a4:#d5546d; --a4d:#a83a52;
+  --ok:#00c985; --okd:#00a06a; --bad:#f14d4d; --badd:#c23434; --gold:#ffc800;
+  --ar:"Amiri Quran","Scheherazade New","Traditional Arabic",serif;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;
+  background:var(--bg1);min-height:100vh;min-height:100dvh;overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle at 20% 0%,#5a2390 0%,transparent 45%),linear-gradient(160deg,var(--bg2),var(--bg1) 60%,#1a0a33)}
+button{font-family:inherit}
+.app{max-width:960px;margin:0 auto;padding:12px 12px calc(20px + var(--safe-b));min-height:100dvh;display:flex;flex-direction:column}
+.screen{display:none;flex:1;flex-direction:column}
+.screen.active{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- tombol ala Quizizz ---------- */
+.btn{border:none;border-radius:12px;padding:14px 20px;font-size:17px;font-weight:900;color:#fff;cursor:pointer;
+  background:var(--purple);box-shadow:0 5px 0 var(--purple-d);transition:transform .06s,box-shadow .06s;letter-spacing:.2px}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--purple-d)}
+.btn.ok{background:var(--ok);box-shadow:0 5px 0 var(--okd)} .btn.ok:active{box-shadow:0 1px 0 var(--okd)}
+.btn.light{background:#fff;color:#2a1250;box-shadow:0 5px 0 #c9bfe0} .btn.light:active{box-shadow:0 1px 0 #c9bfe0}
+.btn.dark{background:rgba(255,255,255,.14);box-shadow:0 5px 0 rgba(0,0,0,.3)} .btn.dark:active{box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.btn.sm{padding:9px 14px;font-size:15px;border-radius:10px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;pointer-events:none}
+.icon-btn{width:42px;height:42px;border-radius:10px;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:18px;font-weight:900;cursor:pointer;
+  box-shadow:0 4px 0 rgba(0,0,0,.3);flex:none}
+.icon-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+
+/* ---------- beranda ---------- */
+.logo{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0 6px}
+.logo .mark{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#ffc800,#ff8a00);display:grid;place-items:center;
+  font-size:28px;box-shadow:0 5px 0 #c46a00}
+.logo .txt{font-weight:900;font-size:clamp(26px,7vw,36px);line-height:1}
+.logo .txt small{display:block;font-size:13px;font-weight:800;opacity:.75;letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
+.join{background:#fff;color:#2a1250;border-radius:18px;padding:22px 18px;width:100%;max-width:440px;margin:20px auto 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.join h2{margin:0 0 4px;font-size:22px;font-weight:900;text-align:center}
+.join p{margin:0 0 16px;text-align:center;color:#6b5a8a;font-weight:600}
+.join input{width:100%;font-family:inherit;font-size:20px;font-weight:800;text-align:center;padding:14px;border-radius:12px;border:2px solid #e3dcf0;
+  background:#f6f3fb;color:#2a1250;outline:none;margin-bottom:10px}
+.join input:focus{border-color:var(--purple);background:#fff}
+.join .btn{margin-top:6px}
+.home-foot{text-align:center;margin-top:auto;padding-top:24px;font-size:13px;opacity:.6;font-weight:600}
+.feature-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.feature-row span{background:var(--panel);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800}
+
+/* ---------- header umum ---------- */
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.topbar .grow{flex:1;min-width:0}
+.topbar h1{margin:0;font-size:20px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip-user{background:var(--panel);border-radius:999px;padding:8px 12px;font-weight:800;font-size:14px;white-space:nowrap;max-width:45vw;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- menu ---------- */
+.settings{background:var(--panel);border-radius:16px;padding:14px;margin-bottom:14px}
+.settings .lbl{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;opacity:.7;margin:0 0 8px}
+.settings .line{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.settings .line+.line{margin-top:14px}
+.surah-sum{font-weight:800;font-size:15px;flex:1;min-width:160px}
+.seg{display:flex;background:var(--panel2);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:none;background:transparent;color:#fff;font-weight:800;font-size:14px;padding:8px 12px;border-radius:9px;cursor:pointer;opacity:.75}
+.seg button.on{background:#fff;color:#2a1250;opacity:1}
+.sec-title{font-weight:900;font-size:18px;margin:4px 2px 10px}
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.modes{grid-template-columns:repeat(4,1fr)}}
+.mode{border:none;border-radius:16px;padding:16px 12px 14px;color:#fff;text-align:left;cursor:pointer;min-height:118px;display:flex;flex-direction:column;gap:6px;
+  transition:transform .06s}
+.mode:active{transform:translateY(4px)}
+.mode .ic{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:22px}
+.mode b{font-size:16px;font-weight:900;line-height:1.15}
+.mode small{font-size:12.5px;font-weight:700;opacity:.9;line-height:1.25}
+
+/* ---------- pilih surat ---------- */
+.presets{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.presets::-webkit-scrollbar{display:none}
+.presets button{flex:none;border:2px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-weight:800;border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px}
+.surahs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;flex:1;align-content:start}
+@media(min-width:640px){.surahs{grid-template-columns:repeat(4,1fr)}}
+.sp{display:flex;align-items:center;gap:10px;background:var(--panel);border:2px solid transparent;border-radius:14px;padding:10px;cursor:pointer;user-select:none}
+.sp .no{width:34px;height:34px;flex:none;border-radius:10px;background:var(--panel2);display:grid;place-items:center;font-weight:900;font-size:13px}
+.sp .nm{min-width:0;flex:1}
+.sp .lt{font-weight:900;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp .ct{font-size:12px;opacity:.7;font-weight:700}
+.sp .ar{font-family:var(--ar);font-size:18px;direction:rtl;opacity:.9}
+.sp.on{border-color:var(--ok);background:rgba(0,201,133,.18)}
+.sp.on .no{background:var(--ok)}
+.sticky-bottom{position:sticky;bottom:0;padding:12px 0 calc(4px + var(--safe-b));background:linear-gradient(transparent,var(--bg1) 30%)}
+
+/* ---------- game ---------- */
+.ghead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.gpill{background:var(--panel2);border-radius:10px;padding:9px 12px;font-weight:900;font-size:15px;white-space:nowrap}
+.gpill.score{margin-left:auto;background:#fff;color:#2a1250}
+.gpill.streak{display:none;background:linear-gradient(135deg,#ff8a00,#ff3d77)}
+.gpill.streak.on{display:block;animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.15)}}
+.timer{height:8px;border-radius:999px;background:var(--panel2);overflow:hidden;margin-bottom:12px}
+.timer>div{height:100%;width:100%;background:var(--ok);border-radius:999px;transition:width .25s linear,background .3s}
+.timer.off{visibility:hidden}
+
+.qarea{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4px 0 12px;min-height:150px}
+.qtype{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;background:var(--panel);padding:6px 12px;border-radius:999px;margin-bottom:10px}
+.qtext{font-size:clamp(18px,4.6vw,24px);font-weight:900;line-height:1.3;max-width:640px}
+.ayah{font-family:var(--ar);direction:rtl;font-size:clamp(26px,7vw,40px);line-height:2;margin-top:12px;padding:10px 16px;background:var(--panel);border-radius:16px;
+  width:100%;max-width:720px;word-spacing:3px}
+.ayah .blank{display:inline-block;min-width:80px;border-bottom:4px solid var(--gold);color:var(--gold);margin:0 6px;line-height:1.3}
+.listen{margin-top:10px;border:none;background:var(--panel);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:8px 14px;cursor:pointer}
+.bigplay{width:120px;height:120px;border-radius:50%;border:none;background:#fff;color:var(--purple);font-size:48px;cursor:pointer;box-shadow:0 6px 0 #c9bfe0;margin-top:14px}
+.bigplay:active{transform:translateY(4px);box-shadow:0 2px 0 #c9bfe0}
+
+.answers{display:grid;gap:10px;grid-template-columns:1fr}
+.answers.grid2{grid-template-columns:1fr 1fr}
+@media(min-width:720px){.answers{grid-template-columns:1fr 1fr}.answers.grid4{grid-template-columns:repeat(4,1fr)}}
+.ans{position:relative;border:none;border-radius:14px;color:#fff;cursor:pointer;min-height:76px;padding:12px 14px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--ar);direction:rtl;font-size:clamp(20px,5.4vw,28px);line-height:1.8;text-align:center;transition:transform .06s,opacity .2s,filter .2s}
+.ans.lat{font-family:"Nunito",sans-serif;direction:ltr;font-weight:900;font-size:clamp(17px,4.6vw,22px);line-height:1.2;min-height:72px}
+.ans:active{transform:translateY(4px)}
+.ans.c0{background:var(--a1);box-shadow:0 6px 0 var(--a1d)} .ans.c1{background:var(--a2);box-shadow:0 6px 0 var(--a2d)}
+.ans.c2{background:var(--a3);box-shadow:0 6px 0 var(--a3d)} .ans.c3{background:var(--a4);box-shadow:0 6px 0 var(--a4d)}
+.ans .key{position:absolute;left:10px;top:10px;width:26px;height:26px;border-radius:7px;background:rgba(0,0,0,.2);font-family:"Nunito";font-weight:900;
+  font-size:14px;display:grid;place-items:center;direction:ltr}
+.ans.dim{opacity:.3;filter:grayscale(.6)}
+.ans.hide{visibility:hidden}
+.ans.right{background:var(--ok)!important;box-shadow:0 6px 0 var(--okd)!important;opacity:1;filter:none}
+.ans.wrong{background:var(--bad)!important;box-shadow:0 6px 0 var(--badd)!important;animation:shake .35s}
+.ans.right::after,.ans.wrong::after{position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;
+  font-family:"Nunito";font-size:15px;font-weight:900;direction:ltr}
+.ans.right::after{content:"✓";color:var(--okd)} .ans.wrong::after{content:"✕";color:var(--badd)}
+@keyframes shake{25%,75%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+
+.powerups{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.pu{border:none;border-radius:999px;padding:8px 14px;font-weight:900;font-size:14px;color:#2a1250;background:var(--gold);box-shadow:0 4px 0 #c79c00;cursor:pointer}
+.pu:active{transform:translateY(3px);box-shadow:0 1px 0 #c79c00}
+.pu:disabled{opacity:.4;pointer-events:none}
+
+/* susun & urutkan */
+.slot{min-height:76px;border-radius:14px;border:2px dashed rgba(255,255,255,.35);padding:8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  align-content:center;direction:rtl;margin-bottom:10px;background:var(--panel2)}
+.slot.lines,.pool.lines{flex-direction:column;align-items:stretch}
+.slot .hint{direction:ltr;font-size:14px;font-weight:800;opacity:.6}
+.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:rtl}
+.tile{border:none;border-radius:12px;color:#fff;font-family:var(--ar);font-size:clamp(20px,5.4vw,28px);line-height:1.8;padding:4px 14px;cursor:pointer;position:relative}
+.tile.c0{background:var(--a1);box-shadow:0 5px 0 var(--a1d)} .tile.c1{background:var(--a2);box-shadow:0 5px 0 var(--a2d)}
+.tile.c2{background:var(--a3);box-shadow:0 5px 0 var(--a3d)} .tile.c3{background:var(--a4);box-shadow:0 5px 0 var(--a4d)}
+.tile:active{transform:translateY(3px)}
+.tile.used{opacity:.18;pointer-events:none}
+.tile.placed{background:#fff;color:#2a1250;box-shadow:0 4px 0 #c9bfe0}
+.tile.placed.ok{background:var(--ok);color:#fff;box-shadow:0 4px 0 var(--okd)}
+.lines .tile{width:100%;padding:6px 44px}
+.tile .n{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:7px;background:var(--purple);color:#fff;
+  font-family:"Nunito";font-weight:900;font-size:14px;display:grid;place-items:center}
+.order-actions{display:flex;gap:10px;margin-top:14px}
+.order-actions .btn{flex:1}
+.shake{animation:shake .35s}
+
+/* lembar umpan balik (bawah) */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:16px 16px calc(16px + var(--safe-b));transform:translateY(110%);transition:transform .28s cubic-bezier(.2,.9,.3,1.2);
+  box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+.sheet:not(.show){visibility:hidden;transition:transform .28s,visibility 0s .28s}
+.sheet.show{transform:none}
+.sheet.ok{background:var(--ok)} .sheet.bad{background:var(--bad)} .sheet.mid{background:#ff8a00}
+.sheet .in{max-width:960px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sheet .msg{flex:1;min-width:200px}
+.sheet .msg b{display:block;font-size:22px;font-weight:900}
+.sheet .msg>span{display:block;font-size:14px;font-weight:700;opacity:.95;margin-top:2px}
+.sheet .btns{display:flex;gap:8px;width:100%}
+@media(min-width:640px){.sheet .btns{width:auto}}
+.sheet .btns .btn{flex:1}
+.sheet .btn.light{color:#2a1250}
+.pts{display:inline-block;background:rgba(0,0,0,.2);border-radius:8px;padding:2px 8px;margin-left:6px;font-size:16px}
+
+/* ---------- hasil ---------- */
+.result{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-top:6px}
+.result h1{margin:0;font-size:clamp(22px,6vw,30px);font-weight:900}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--bad) 0)}
+.ring>div{width:118px;height:118px;border-radius:50%;background:var(--bg1);display:grid;place-items:center}
+.ring b{font-size:34px;font-weight:900;line-height:1}
+.ring small{font-size:12px;font-weight:800;opacity:.7;letter-spacing:1px}
+.stars{font-size:40px;letter-spacing:6px}
+.stars span{opacity:.2;display:inline-block;transition:all .3s}
+.stars span.on{opacity:1;transform:scale(1.15)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;max-width:520px}
+@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--panel);border-radius:14px;padding:12px 8px}
+.stat b{display:block;font-size:24px;font-weight:900}
+.stat small{font-size:12px;font-weight:800;opacity:.7;text-transform:uppercase;letter-spacing:.5px}
+.msgbox{background:#fff;color:#2a1250;border-radius:14px;padding:14px 16px;font-weight:700;max-width:520px;width:100%}
+.res-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:520px}
+.res-actions .full{grid-column:1/-1}
+.saved{font-size:13px;font-weight:700;opacity:.7}
+
+/* ---------- papan juara ---------- */
+.lbfilter{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+.lbfilter::-webkit-scrollbar{display:none}
+.lbfilter button{flex:none;border:none;background:var(--panel);color:#fff;font-weight:800;border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px}
+.lbfilter button.on{background:#fff;color:#2a1250}
+.podium{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:8px;margin:10px 0 16px}
+.pod{text-align:center}
+.pod .av{width:52px;height:52px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font-weight:900;font-size:22px;color:#2a1250;border:3px solid #fff}
+.pod .nm{font-weight:900;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod .sc{font-size:13px;font-weight:800;opacity:.8}
+.pod .blk{margin-top:8px;border-radius:12px 12px 0 0;display:grid;place-items:center;font-weight:900;font-size:26px}
+.pod.p1 .blk{height:110px;background:linear-gradient(#ffd84d,#e6a800)} .pod.p1 .av{background:#ffd84d}
+.pod.p2 .blk{height:80px;background:linear-gradient(#e0e4ee,#9aa3b8)} .pod.p2 .av{background:#e0e4ee}
+.pod.p3 .blk{height:60px;background:linear-gradient(#f2b27a,#c47a3c)} .pod.p3 .av{background:#f2b27a}
+.lbrow{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.lbrow .rk{width:28px;font-weight:900;opacity:.7}
+.lbrow .nm{flex:1;min-width:0;font-weight:800}
+.lbrow .nm small{display:block;font-size:12px;opacity:.65;font-weight:700}
+.lbrow .sc{font-weight:900}
+.empty{text-align:center;padding:30px 10px;font-weight:800;opacity:.8}
+
+/* ---------- kartu pemain ---------- */
+#s-map>*,#s-badges>*{width:100%;max-width:560px;margin-left:auto;margin-right:auto}
+.player{background:linear-gradient(135deg,#6a3aa2,#8854c0);border-radius:20px;padding:14px;box-shadow:0 6px 0 rgba(0,0,0,.3);margin-bottom:14px;position:relative;overflow:hidden}
+.player::after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.08)}
+.player .top{display:flex;gap:12px;align-items:center;position:relative;z-index:1}
+.avatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#ffd84d,#ff9f1a);display:grid;place-items:center;font-size:26px;font-weight:900;color:#5a2a00;
+  border:3px solid #fff;flex:none;position:relative;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.avatar .rk{position:absolute;bottom:-6px;right:-6px;font-size:20px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}
+.player .who{flex:1;min-width:0}
+.player .who b{display:block;font-size:19px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .rank{display:inline-block;background:rgba(0,0,0,.25);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:900;color:var(--gold);margin-top:3px}
+.xp{margin-top:12px;position:relative;z-index:1}
+.xp .bar{height:14px;background:rgba(0,0,0,.3);border-radius:999px;overflow:hidden}
+.xp .bar>div{height:100%;background:linear-gradient(90deg,#ffd84d,#ff9f1a);border-radius:999px;transition:width .6s}
+.xp .lab{display:flex;justify-content:space-between;font-size:12px;font-weight:800;opacity:.9;margin-top:5px}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;position:relative;z-index:1}
+.pstats button{border:none;background:rgba(255,255,255,.14);color:#fff;border-radius:12px;padding:8px 4px;cursor:pointer;font-family:inherit;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.pstats button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.pstats b{display:block;font-size:18px;font-weight:900}
+.pstats small{font-size:11px;font-weight:900;opacity:.85;text-transform:uppercase;letter-spacing:.4px}
+
+/* ---------- dunia peta ---------- */
+.world{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 8px 0 rgba(0,0,0,.3);margin-bottom:14px}
+.world svg.road{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.zone{position:relative;padding:14px 0 8px}
+.zone .deco{position:absolute;font-size:30px;opacity:.9;pointer-events:none;z-index:0;filter:drop-shadow(0 3px 0 rgba(0,0,0,.15))}
+.zbanner{position:relative;z-index:3;margin:0 auto 6px;width:max-content;max-width:90%;background:#fff;color:#2a1250;border-radius:999px;padding:7px 16px;
+  font-weight:900;font-size:15px;box-shadow:0 4px 0 rgba(0,0,0,.25);display:flex;gap:8px;align-items:center}
+.zbanner small{font-weight:800;color:#8a7aa6;font-size:12px}
+.zone.zlocked .zbanner{background:#e9e4f2;color:#7a6c94}
+.zone.zlocked::before{content:"";position:absolute;inset:0;background:rgba(20,8,40,.38);z-index:2;pointer-events:none}
+.lrow{position:relative;height:118px;z-index:3}
+.lvl{position:absolute;top:8px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;cursor:pointer;user-select:none;width:120px}
+.lvl .node{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:34px;position:relative;background:var(--c);
+  border:4px solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.3),inset 0 -6px 0 rgba(0,0,0,.15);transition:transform .08s}
+.lvl:active .node{transform:translateY(4px)}
+.lvl .num{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);background:#2a1250;color:#fff;border:2px solid #fff;border-radius:999px;font-size:12px;font-weight:900;padding:1px 8px;white-space:nowrap}
+.lvl .lname{margin-top:12px;font-weight:900;font-size:13.5px;text-align:center;background:rgba(0,0,0,.35);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.lvl .sarc{position:absolute;top:-14px;left:50%;transform:translateX(-50%);display:flex;gap:1px;font-size:17px;z-index:2}
+.lvl .sarc span:nth-child(2){transform:translateY(-5px)}
+.lvl .sarc i{font-style:normal;filter:grayscale(1) brightness(1.6);opacity:.55}
+.lvl.done .node{border-color:#ffd84d;box-shadow:0 6px 0 #b8860b,0 0 0 4px rgba(255,216,77,.35),inset 0 -6px 0 rgba(0,0,0,.15)}
+.lvl.locked .node{background:#7d7394;filter:grayscale(.7);font-size:26px;border-color:rgba(255,255,255,.6)}
+.lvl.locked .lname{opacity:.75}
+.lvl.current .node{animation:ring 1.6s infinite}
+@keyframes ring{0%{box-shadow:0 6px 0 rgba(0,0,0,.3),0 0 0 0 rgba(255,216,77,.9)}70%{box-shadow:0 6px 0 rgba(0,0,0,.3),0 0 0 18px rgba(255,216,77,0)}100%{box-shadow:0 6px 0 rgba(0,0,0,.3),0 0 0 0 rgba(255,216,77,0)}}
+.pin{position:absolute;top:22px;left:calc(50% + 46px);background:#fff;color:#2a1250;font-weight:900;font-size:12px;border-radius:10px;padding:4px 9px;white-space:nowrap;
+  box-shadow:0 3px 0 rgba(0,0,0,.25);animation:hop 1.4s ease-in-out infinite;z-index:4}
+.pin::after{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right-color:#fff;border-left:0}
+.pin.l{left:auto;right:calc(50% + 46px)}
+.pin.l::after{left:auto;right:-6px;border-right:0;border-left:6px solid #fff;border-top-color:transparent;border-bottom-color:transparent}
+@keyframes hop{50%{transform:translateY(-4px)}}
+.chest{position:relative;z-index:3;height:84px;display:flex;align-items:center;justify-content:center}
+.chest button{border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-family:inherit;color:#fff}
+.chest .box{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:36px;background:rgba(0,0,0,.25);border:3px dashed rgba(255,255,255,.6)}
+.chest .cap{font-size:12px;font-weight:900;margin-top:4px;background:rgba(0,0,0,.35);border-radius:999px;padding:2px 10px}
+.chest.open .box{background:radial-gradient(circle,#fff6c4,#ffc800);border:3px solid #fff;box-shadow:0 0 0 6px rgba(255,216,77,.35),0 0 30px #ffd84d}
+.chest.locked .box{filter:grayscale(.8);opacity:.85}
+.map-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ---------- lencana ---------- */
+.badges{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:560px){.badges{grid-template-columns:repeat(3,1fr)}}
+.badge{background:var(--panel);border-radius:16px;padding:14px 10px;text-align:center;position:relative}
+.badge .medal{width:70px;height:70px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-size:34px;
+  background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc800 55%,#d99400);border:4px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.badge b{display:block;font-weight:900;font-size:14.5px}
+.badge small{display:block;font-size:12px;font-weight:700;opacity:.8;margin-top:3px;line-height:1.3}
+.badge.no .medal{background:#4a3a66;filter:grayscale(1);opacity:.6;font-size:28px}
+.badge.no b{opacity:.7}
+.badge .when{position:absolute;top:8px;right:8px;font-size:11px;font-weight:900;background:var(--ok);border-radius:999px;padding:2px 7px}
+.bprog{height:12px;background:var(--panel2);border-radius:999px;overflow:hidden;margin:6px 0 14px}
+.bprog>div{height:100%;background:linear-gradient(90deg,#ffd84d,#ff9f1a)}
+/* pop-up lencana baru */
+.award{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(10,4,25,.78);padding:20px}
+.award.show{display:flex}
+.award .card{position:relative;text-align:center;max-width:320px;width:100%}
+.award .rays{position:absolute;left:50%;top:70px;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;
+  background:repeating-conic-gradient(rgba(255,216,77,.35) 0 12deg,transparent 12deg 24deg);animation:spin 10s linear infinite;
+  -webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.award .big{position:relative;width:130px;height:130px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:64px;
+  background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc800 55%,#d99400);border:6px solid #fff;box-shadow:0 8px 0 rgba(0,0,0,.35);animation:popin .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes popin{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
+.award .t1{margin-top:22px;font-size:13px;font-weight:900;letter-spacing:2px;color:var(--gold)}
+.award .t2{font-size:26px;font-weight:900;margin:4px 0}
+.award .t3{font-weight:700;opacity:.9;margin-bottom:18px}
+
+.lvbox{text-align:left!important}
+.lvbox .lvhead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.lvbox .lvhead .node{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:28px;flex:none;border:3px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.lvbox .lvhead b{margin:0;font-size:20px}
+.lvbox .lvhead small{display:block;font-weight:800;color:#8a7aa6;font-size:13px}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.rules div{background:#f4f0fa;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13.5px}
+.rules div span{display:block;font-size:11px;color:#8a7aa6;font-weight:900;text-transform:uppercase;letter-spacing:.5px}
+.rules .wide{grid-column:1/-1}
+.gpill.hearts{background:var(--panel2);letter-spacing:1px}
+.unlock{background:linear-gradient(135deg,#ffc800,#ff8a00);color:#2a1250;border-radius:14px;padding:12px 16px;font-weight:900;max-width:520px;width:100%}
+
+.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);background:#fff;color:#2a1250;padding:10px 16px;border-radius:12px;font-weight:900;
+  z-index:60;transition:transform .3s;box-shadow:0 8px 20px rgba(0,0,0,.3);font-size:15px;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+.modal{position:fixed;inset:0;background:rgba(10,4,25,.7);z-index:70;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal .box{background:#fff;color:#2a1250;border-radius:18px;padding:20px;max-width:340px;width:100%;text-align:center}
+.modal .box b{font-size:19px;font-weight:900;display:block;margin-bottom:14px}
+.modal .box .row{display:flex;gap:10px}.modal .box .row .btn{flex:1}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+<div class="award" id="award" onclick="nextAward()"><div class="card"><div class="rays"></div><div class="big" id="awIc">🏅</div>
+  <div class="t1" id="awT1">LENCANA BARU!</div><div class="t2" id="awName"></div><div class="t3" id="awDesc"></div><button class="btn ok" style="min-width:180px">MasyaAllah! 🎉</button></div></div>
+<div class="modal" id="lvModal"><div class="box lvbox" id="lvBox"></div></div>
+<div class="modal" id="quitModal"><div class="box"><b>Keluar dari permainan?</b>
+  <div class="row"><button class="btn light" onclick="closeQuit()">Tidak</button><button class="btn" style="background:var(--bad);box-shadow:0 5px 0 var(--badd)" onclick="quitToBack()">Keluar</button></div></div></div>
+
+<div class="app">
+
+<!-- ===== BERANDA ===== -->
+<section class="screen active" id="s-home">
+  <div class="logo"><div class="mark">📖</div><div class="txt">Petualangan Juz 30<small>Kuis Hafalan Al-Qur'an</small></div></div>
+  <div class="join">
+    <h2>Assalamu'alaikum! 👋</h2>
+    <p>Tulis nama dan kelasmu, lalu ayo bermain</p>
+    <input type="text" id="inName" maxlength="20" placeholder="Nama kamu" autocomplete="off">
+    <input type="text" id="inKelas" maxlength="10" placeholder="Kelas (mis. 2A)" autocomplete="off">
+    <button class="btn block" onclick="goMap()">MULAI PETUALANGAN 🚀</button>
+    <button class="btn light block" style="margin-top:12px" onclick="showLeaderboard()">🏆 Papan Juara</button>
+  </div>
+  <div class="feature-row"><span>🗺️ 10 Level</span><span>🔗 Sambung Ayat</span><span>🔍 Tebak Surat</span><span>✏️ Lengkapi Ayat</span><span>🎧 Murottal</span></div>
+  <div class="home-foot">Juz 30 • Surat An-Naba' sampai An-Nas</div>
+</section>
+
+<!-- ===== PETA PETUALANGAN (LEVEL) ===== -->
+<section class="screen" id="s-map">
+  <div class="topbar">
+    <button class="icon-btn" onclick="show('s-home')" aria-label="Kembali">←</button>
+    <div class="grow"><h1>Peta Petualangan</h1></div>
+  </div>
+  <div class="player">
+    <div class="top">
+      <div class="avatar"><span id="pvInit">A</span><span class="rk" id="pvRankIc">🌱</span></div>
+      <div class="who"><b class="uname"></b><span class="rank" id="pvRank">Santri Pemula</span></div>
+    </div>
+    <div class="xp"><div class="bar"><div id="pvXp" style="width:0"></div></div>
+      <div class="lab"><span id="pvXpTxt">0 ⭐</span><span id="pvNext">Gelar berikutnya</span></div></div>
+    <div class="pstats">
+      <button onclick="scrollToCurrent()"><b id="pvLevel">1</b><small>🗺️ Level</small></button>
+      <button onclick="openBadges()"><b id="pvBadges">0</b><small>🏅 Lencana</small></button>
+      <button onclick="showLeaderboard()"><b>🏆</b><small>Juara</small></button>
+    </div>
+  </div>
+  <div class="world" id="world"></div>
+  <div class="map-actions">
+    <button class="btn dark" onclick="openFree()">🎮 Latihan Bebas</button>
+    <button class="btn light" onclick="openBadges()">🏅 Lencanaku</button>
+  </div>
+</section>
+
+<!-- ===== LENCANA ===== -->
+<section class="screen" id="s-badges">
+  <div class="topbar">
+    <button class="icon-btn" onclick="goMap()" aria-label="Kembali">←</button>
+    <div class="grow"><h1>🏅 Koleksi Lencana</h1></div>
+    <div class="chip-user" id="bgCount">0/12</div>
+  </div>
+  <div class="bprog"><div id="bgBar" style="width:0"></div></div>
+  <div class="badges" id="badgeGrid"></div>
+</section>
+
+<!-- ===== LATIHAN BEBAS ===== -->
+<section class="screen" id="s-menu">
+  <div class="topbar">
+    <button class="icon-btn" onclick="goMap()" aria-label="Kembali">←</button>
+    <div class="grow"><h1>Latihan Bebas</h1></div>
+    <div class="chip-user">👤 <span class="uname"></span></div>
+  </div>
+  <div class="settings">
+    <div class="line">
+      <div class="surah-sum">📖 <span id="surahCount"></span></div>
+      <button class="btn sm light" onclick="openSurah()">Ubah Surat</button>
+    </div>
+    <div class="line">
+      <div><div class="lbl">Jumlah soal</div><div class="seg" id="segQ"><button data-v="5">5</button><button data-v="10" class="on">10</button><button data-v="15">15</button></div></div>
+      <div><div class="lbl">Waktu per soal</div><div class="seg" id="segT"><button data-v="0">Santai</button><button data-v="60" class="on">60 dtk</button><button data-v="30">30 dtk</button></div></div>
+    </div>
+  </div>
+  <div class="sec-title">Jenis Kuis</div>
+  <div class="modes" id="modes"></div>
+</section>
+
+<!-- ===== PILIH SURAT ===== -->
+<section class="screen" id="s-surah">
+  <div class="topbar">
+    <button class="icon-btn" onclick="show('s-menu')" aria-label="Kembali">←</button>
+    <div class="grow"><h1>Pilih Surat</h1></div>
+    <div class="chip-user" id="selCount">0 dipilih</div>
+  </div>
+  <div class="presets">
+    <button onclick="presetSurah(105,114)">Al-Fil – An-Nas</button>
+    <button onclick="presetSurah(93,114)">Ad-Dhuha – An-Nas</button>
+    <button onclick="presetSurah(78,114)">Semua Juz 30</button>
+    <button onclick="presetSurah(0,0)">Kosongkan</button>
+  </div>
+  <div class="surahs" id="surahGrid"></div>
+  <div class="sticky-bottom"><button class="btn ok block" onclick="saveSurah()">SIMPAN</button></div>
+</section>
+
+<!-- ===== GAME ===== -->
+<section class="screen" id="s-game">
+  <div class="ghead">
+    <button class="icon-btn" onclick="openQuit()" aria-label="Keluar">✕</button>
+    <div class="gpill" id="hudQ">1/10</div>
+    <div class="gpill hearts" id="hudHearts" style="display:none"></div>
+    <div class="gpill streak" id="hudStreak">🔥 0</div>
+    <div class="gpill score" id="hudScore">0</div>
+  </div>
+  <div class="timer" id="timer"><div id="timerBar"></div></div>
+  <div id="qbox" style="display:flex;flex-direction:column;flex:1"></div>
+</section>
+
+<!-- ===== HASIL ===== -->
+<section class="screen" id="s-result">
+  <div class="result">
+    <h1 id="resTitle">MasyaAllah!</h1>
+    <div class="ring" id="ring" style="--p:0"><div><div><b id="resPct">0%</b><br><small>AKURASI</small></div></div></div>
+    <div class="stars" id="resStars"><span>⭐</span><span>⭐</span><span>⭐</span></div>
+    <div class="stats">
+      <div class="stat"><b id="stScore">0</b><small>Skor</small></div>
+      <div class="stat"><b id="stOk" style="color:var(--ok)">0</b><small>Benar</small></div>
+      <div class="stat"><b id="stBad" style="color:#ff8080">0</b><small>Salah</small></div>
+      <div class="stat"><b id="stStreak">0</b><small>Beruntun</small></div>
+    </div>
+    <div class="unlock" id="resUnlock" style="display:none"></div>
+    <div class="msgbox" id="resMsg"></div>
+    <div class="saved" id="resSaved"></div>
+    <div class="res-actions" id="resActions"></div>
+  </div>
+</section>
+
+<!-- ===== PAPAN JUARA ===== -->
+<section class="screen" id="s-lb">
+  <div class="topbar">
+    <button class="icon-btn" onclick="backFromLb()" aria-label="Kembali">←</button>
+    <div class="grow"><h1>🏆 Papan Juara</h1></div>
+  </div>
+  <div class="lbfilter" id="segLb"></div>
+  <div id="lbBody"></div>
+</section>
+
+</div>
+
+<!-- lembar umpan balik -->
+<div class="sheet" id="sheet"><div class="in">
+  <div class="msg" id="sheetMsg"></div>
+  <div class="btns"><button class="btn dark sm" id="sheetListen">🔊 Dengar</button><button class="btn light" id="sheetNext" onclick="nextQ()">Lanjut →</button></div>
+</div></div>
+
+<script>
+/* =====================================================================
+   DATA JUZ 30 (Surat 78–114), rasm Utsmani + terjemah Indonesia.
+   Format: [noSurat, namaLatin, namaArab, arti, nomorAyatGlobal, [[teks, terjemah], ...]]
+   ===================================================================== */
+const JUZ30 = [[78,"An-Naba","النبإ","Berita Besar",5673,[["عَمَّ يَتَسَآءَلُونَ","Tentang apakah mereka saling bertanya-tanya"],["عَنِ ٱلنَّبَإِ ٱلۡعَظِيمِ","Tentang berita yang besar (hari berbangkit)"],["ٱلَّذِي هُمۡ فِيهِ مُخۡتَلِفُونَ","yang dalam hal itu mereka berselisih"],["كَلَّا سَيَعۡلَمُونَ","(Tidak!892) Kelak mereka akan mengetahui"],["ثُمَّ كَلَّا سَيَعۡلَمُونَ","sekali lagi tidak! Kelak mereka akan mengetahui"],["أَلَمۡ نَجۡعَلِ ٱلۡأَرۡضَ مِهَٰدٗا","Bukankah Kami telah menjadikan bumi sebagai hamparan"],["وَٱلۡجِبَالَ أَوۡتَادٗا","dan gunung-gunung sebagai pasak"],["وَخَلَقۡنَٰكُمۡ أَزۡوَٰجٗا","Dan Kami menciptakan kamu berpasang-pasangan"],["وَجَعَلۡنَا نَوۡمَكُمۡ سُبَاتٗا","dan Kami menjadikan tidurmu untuk istirahat"],["وَجَعَلۡنَا ٱلَّيۡلَ لِبَاسٗا","dan Kami menjadikan malam sebagai pakaian"],["وَجَعَلۡنَا ٱلنَّهَارَ مَعَاشٗا","dan Kami menjadikan siang untuk mencari penghidupan"],["وَبَنَيۡنَا فَوۡقَكُمۡ سَبۡعٗا شِدَادٗا","dan Kami membangun di atas kamu tujuh (lapis langit) yang kokoh"],["وَجَعَلۡنَا سِرَاجٗا وَهَّاجٗا","dan Kami menjadikan pelita yang terang-benderang (matahari)"],["وَأَنزَلۡنَا مِنَ ٱلۡمُعۡصِرَٰتِ مَآءٗ ثَجَّاجٗا","dan Kami turunkan dari awan, air hujan yang tercurah dengan lebatnya"],["لِّنُخۡرِجَ بِهِۦ حَبّٗا وَنَبَاتٗا","untuk Kami tumbuhkan dengan air itu biji-bijian dan tanam-tanaman"],["وَجَنَّـٰتٍ أَلۡفَافًا","dan kebun-kebun yang rindang"],["إِنَّ يَوۡمَ ٱلۡفَصۡلِ كَانَ مِيقَٰتٗا","Sungguh, hari keputusan adalah suatu waktu yang telah ditetapkan"],["يَوۡمَ يُنفَخُ فِي ٱلصُّورِ فَتَأۡتُونَ أَفۡوَاجٗا","(yaitu) pada hari (ketika) sangkakala ditiup, lalu kamu datang berbondong-bondong"],["وَفُتِحَتِ ٱلسَّمَآءُ فَكَانَتۡ أَبۡوَٰبٗا","dan langit pun dibukalah, maka terdapatlah beberapa pintu"],["وَسُيِّرَتِ ٱلۡجِبَالُ فَكَانَتۡ سَرَابًا","dan gunung-gunungpun dijalankan sehingga menjadi fatamorgana"],["إِنَّ جَهَنَّمَ كَانَتۡ مِرۡصَادٗا","Sungguh, (neraka) Jahanam itu (sebagai) tempat mengintai (bagi penjaga yang mengawasi isi neraka)"],["لِّلطَّـٰغِينَ مَـَٔابٗا","menjadi tempat kembali bagi orang-orang yang melampaui batas"],["لَّـٰبِثِينَ فِيهَآ أَحۡقَابٗا","Mereka tinggal di sana dalam masa yang lama"],["لَّا يَذُوقُونَ فِيهَا بَرۡدٗا وَلَا شَرَابًا","mereka tidak merasakan kesejukan di dalamnya dan tidak (pula mendapat) minuman"],["إِلَّا حَمِيمٗا وَغَسَّاقٗا","selain air yang mendidih dan nanah"],["جَزَآءٗ وِفَاقًا","sebagai pembalasan yang setimpal"],["إِنَّهُمۡ كَانُواْ لَا يَرۡجُونَ حِسَابٗا","Sesungguhnya dahulu mereka tidak pernah mengharapkan perhitungan"],["وَكَذَّبُواْ بِـَٔايَٰتِنَا كِذَّابٗا","dan mereka benar-benar mendustakan ayat-ayat Kami"],["وَكُلَّ شَيۡءٍ أَحۡصَيۡنَٰهُ كِتَٰبٗا","Dan segala sesuatu telah Kami catat dalam suatu Kitab (buku catatan amalan manusia)"],["فَذُوقُواْ فَلَن نَّزِيدَكُمۡ إِلَّا عَذَابًا","Maka karena itu rasakanlah! Maka tidak ada yang akan Kami tambahkan kepadamu selain azab"],["إِنَّ لِلۡمُتَّقِينَ مَفَازًا","Sungguh, orang-orang yang bertakwa mendapat kemenangan"],["حَدَآئِقَ وَأَعۡنَٰبٗا","(yaitu) kebun-kebun dan buah anggur"],["وَكَوَاعِبَ أَتۡرَابٗا","dan gadis-gadis belia yang sebaya"],["وَكَأۡسٗا دِهَاقٗا","dan gelas-gelas yang penuh (berisi minuman)"],["لَّا يَسۡمَعُونَ فِيهَا لَغۡوٗا وَلَا كِذَّـٰبٗا","Di sana mereka tidak mendengar percakapan yang sia-sia maupun (perkataan dusta)"],["جَزَآءٗ مِّن رَّبِّكَ عَطَآءً حِسَابٗا","Sebagai balasan dan pemberian yang cukup banyak dari Tuhanmu"],["رَّبِّ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ وَمَا بَيۡنَهُمَا ٱلرَّحۡمَٰنِۖ لَا يَمۡلِكُونَ مِنۡهُ خِطَابٗا","Tuhan (yang memelihara) langit dan bumi serta apa yang ada di antara keduanya; Yang Maha Pengasih, mereka tidak mampu berbicara dengan Dia"],["يَوۡمَ يَقُومُ ٱلرُّوحُ وَٱلۡمَلَـٰٓئِكَةُ صَفّٗاۖ لَّا يَتَكَلَّمُونَ إِلَّا مَنۡ أَذِنَ لَهُ ٱلرَّحۡمَٰنُ وَقَالَ صَوَابٗا","(Pada hari, ketika rūḥ894) dan para malaikat berdiri bersaf-saf, mereka tidak berkata-kata, kecuali siapa yang telah diberi izin kepadanya oleh Tuhan Yang Maha Pengasih dan dia hanya mengatakan yang benar"],["ذَٰلِكَ ٱلۡيَوۡمُ ٱلۡحَقُّۖ فَمَن شَآءَ ٱتَّخَذَ إِلَىٰ رَبِّهِۦ مَـَٔابًا","Itulah hari yang pasti terjadi. Maka barangsiapa menghendaki, niscaya dia menempuh jalan kembali kepada Tuhannya"],["إِنَّآ أَنذَرۡنَٰكُمۡ عَذَابٗا قَرِيبٗا يَوۡمَ يَنظُرُ ٱلۡمَرۡءُ مَا قَدَّمَتۡ يَدَاهُ وَيَقُولُ ٱلۡكَافِرُ يَٰلَيۡتَنِي كُنتُ تُرَٰبَۢا","Sesungguhnya Kami telah memperingatkan kepadamu (orang kafir) azab yang dekat, pada hari manusia melihat apa yang telah diperbuat oleh kedua tangannya; dan orang kafir berkata, \"Alangkah baiknya seandainya dahulu aku jadi tanah"]]],[79,"An-Nazi'at","النازعات","Malaikat yang Mencabut",5713,[["وَٱلنَّـٰزِعَٰتِ غَرۡقٗا","Demi (malaikat) yang mencabut (nyawa) dengan keras"],["وَٱلنَّـٰشِطَٰتِ نَشۡطٗا","Demi (malaikat) yang mencabut (nyawa) dengan lemah lembut"],["وَٱلسَّـٰبِحَٰتِ سَبۡحٗا","Demi (malaikat) yang turun dari langit dengan cepat"],["فَٱلسَّـٰبِقَٰتِ سَبۡقٗا","dan (malaikat) yang mendahului dengan kencang"],["فَٱلۡمُدَبِّرَٰتِ أَمۡرٗا","dan (malaikat) yang mengatur urusan (dunia)"],["يَوۡمَ تَرۡجُفُ ٱلرَّاجِفَةُ","(Sungguh, kamu akan dibangkitkan) pada hari ketika tiupan pertama mengguncangkan alam"],["تَتۡبَعُهَا ٱلرَّادِفَةُ","(tiupan pertama) itu diiringi oleh tiupan kedua"],["قُلُوبٞ يَوۡمَئِذٖ وَاجِفَةٌ","Hati manusia pada waktu itu merasa sangat takut"],["أَبۡصَٰرُهَا خَٰشِعَةٞ","pandangannya tunduk"],["يَقُولُونَ أَءِنَّا لَمَرۡدُودُونَ فِي ٱلۡحَافِرَةِ","(orang-orang kafir) berkata, \"Apakah kita benar-benar akan dikembalikan kepada kehidupan yang semula"],["أَءِذَا كُنَّا عِظَٰمٗا نَّخِرَةٗ","Apakah (akan dibangkitkan juga) apabila kita telah menjadi tulang belulang yang hancur"],["قَالُواْ تِلۡكَ إِذٗا كَرَّةٌ خَاسِرَةٞ","Mereka berkata, \"Kalau demikian, itu adalah suatu pengembalian yang merugikan"],["فَإِنَّمَا هِيَ زَجۡرَةٞ وَٰحِدَةٞ","Maka pengembalian itu hanyalah dengan sekali tiupan saja"],["فَإِذَا هُم بِٱلسَّاهِرَةِ","Maka seketika itu mereka hidup kembali di bumi (yang baru)"],["هَلۡ أَتَىٰكَ حَدِيثُ مُوسَىٰٓ","Sudahkah sampai kepadamu (Muhammad) kisah Musa"],["إِذۡ نَادَىٰهُ رَبُّهُۥ بِٱلۡوَادِ ٱلۡمُقَدَّسِ طُوًى","Ketika Tuhan memanggilnya (Musa) di lembah suci yaitu Lembah Tuwa"],["ٱذۡهَبۡ إِلَىٰ فِرۡعَوۡنَ إِنَّهُۥ طَغَىٰ","pergilah engkau kepada Fir'aun! Sesungguhnya dia telah melampaui batas"],["فَقُلۡ هَل لَّكَ إِلَىٰٓ أَن تَزَكَّىٰ","Maka katakanlah (kepada Fir'aun), \"Adakah keinginanmu untuk membersihkan diri (dari kesesatan)"],["وَأَهۡدِيَكَ إِلَىٰ رَبِّكَ فَتَخۡشَىٰ","dan engkau akan kubimbing ke jalan Tuhanmu agar engkau takut kepada-Nya"],["فَأَرَىٰهُ ٱلۡأٓيَةَ ٱلۡكُبۡرَىٰ","Lalu (Musa) memperlihatkan kepadanya mukjizat yang besar"],["فَكَذَّبَ وَعَصَىٰ","Tetapi dia (Fir'aun) mendustakan dan mendurhakai"],["ثُمَّ أَدۡبَرَ يَسۡعَىٰ","Kemudian dia berpaling seraya berusaha menantang (Musa)"],["فَحَشَرَ فَنَادَىٰ","Kemudian dia mengumpulkan (pembesar-pembesarnya) lalu berseru (memanggil kaumnya)"],["فَقَالَ أَنَا۠ رَبُّكُمُ ٱلۡأَعۡلَىٰ","(Seraya) berkata, \"Akulah tuhanmu yang paling tinggi"],["فَأَخَذَهُ ٱللَّهُ نَكَالَ ٱلۡأٓخِرَةِ وَٱلۡأُولَىٰٓ","Maka Allah menghukumnya dengan azab di akhirat dan siksaan di dunia"],["إِنَّ فِي ذَٰلِكَ لَعِبۡرَةٗ لِّمَن يَخۡشَىٰٓ","Sungguh, pada yang demikian itu terdapat pelajaran bagi orang yang takut (kepada Allah)"],["ءَأَنتُمۡ أَشَدُّ خَلۡقًا أَمِ ٱلسَّمَآءُۚ بَنَىٰهَا","Apakah penciptaan kamu yang lebih hebat ataukah langit yang telah dibangun-Nya"],["رَفَعَ سَمۡكَهَا فَسَوَّىٰهَا","Dia telah meninggikan bangunannya lalu menyempurnakannya"],["وَأَغۡطَشَ لَيۡلَهَا وَأَخۡرَجَ ضُحَىٰهَا","dan Dia menjadikan malamnya (gelap gulita), dan menjadikan siangnya (terang benderang)"],["وَٱلۡأَرۡضَ بَعۡدَ ذَٰلِكَ دَحَىٰهَآ","Dan setelah itu bumi Dia hamparkan"],["أَخۡرَجَ مِنۡهَا مَآءَهَا وَمَرۡعَىٰهَا","Darinya Dia pancarkan mata air, dan (ditumbuhkan) tumbuh-tumbuhannya"],["وَٱلۡجِبَالَ أَرۡسَىٰهَا","Dan gunung-gunung Dia pancangkan dengan kokoh"],["مَتَٰعٗا لَّكُمۡ وَلِأَنۡعَٰمِكُمۡ","(Semua itu) untuk kesenanganmu dan untuk hewan-hewan ternakmu"],["فَإِذَا جَآءَتِ ٱلطَّآمَّةُ ٱلۡكُبۡرَىٰ","Maka apabila malapetaka besar (hari Kiamat) telah datang"],["يَوۡمَ يَتَذَكَّرُ ٱلۡإِنسَٰنُ مَا سَعَىٰ","yaitu pada hari (ketika) manusia teringat akan apa yang telah dikerjakannya"],["وَبُرِّزَتِ ٱلۡجَحِيمُ لِمَن يَرَىٰ","dan neraka diperlihatkan dengan jelas kepada setiap orang yang melihat"],["فَأَمَّا مَن طَغَىٰ","Maka adapun orang yang melampaui batas"],["وَءَاثَرَ ٱلۡحَيَوٰةَ ٱلدُّنۡيَا","dan lebih mengutamakan kehidupan dunia"],["فَإِنَّ ٱلۡجَحِيمَ هِيَ ٱلۡمَأۡوَىٰ","maka sungguh, nerakalah tempat tinggalnya"],["وَأَمَّا مَنۡ خَافَ مَقَامَ رَبِّهِۦ وَنَهَى ٱلنَّفۡسَ عَنِ ٱلۡهَوَىٰ","Dan adapun orang-orang yang takut kepada kebesaran Tuhannya dan menahan diri dari (keinginan) hawa nafsunya"],["فَإِنَّ ٱلۡجَنَّةَ هِيَ ٱلۡمَأۡوَىٰ","maka sungguh, surgalah tempat tinggal-(nya)"],["يَسۡـَٔلُونَكَ عَنِ ٱلسَّاعَةِ أَيَّانَ مُرۡسَىٰهَا","Mereka (orang-orang kafir) bertanya kepadamu (Muhammad) tentang hari Kiamat, \"Kapankah terjadinya"],["فِيمَ أَنتَ مِن ذِكۡرَىٰهَآ","Untuk apa engkau perlu menyebutkannya (waktunya)"],["إِلَىٰ رَبِّكَ مُنتَهَىٰهَآ","Kepada Tuhanmulah (dikembalikan) kesudahannya (ketentuan waktunya)"],["إِنَّمَآ أَنتَ مُنذِرُ مَن يَخۡشَىٰهَا","Engkau (Muhammad) hanyalah pemberi peringatan bagi siapa yang takut kepadanya (hari Kiamat)"],["كَأَنَّهُمۡ يَوۡمَ يَرَوۡنَهَا لَمۡ يَلۡبَثُوٓاْ إِلَّا عَشِيَّةً أَوۡ ضُحَىٰهَا","Pada hari ketika mereka melihat hari Kiamat itu (karena suasananya hebat), mereka merasa seakan-akan hanya (sebentar saja) tinggal (di dunia) pada waktu sore atau pagi hari"]]],[80,"'Abasa","عبس","Ia Bermuka Masam",5759,[["عَبَسَ وَتَوَلَّىٰٓ","Dia (Muhammad) berwajah masam dan berpaling"],["أَن جَآءَهُ ٱلۡأَعۡمَىٰ","karena seorang buta telah datang kepadanya (Abdullah bin Ummi Maktum)"],["وَمَا يُدۡرِيكَ لَعَلَّهُۥ يَزَّكَّىٰٓ","Dan tahukah engkau (Muhammad) barangkali dia ingin menyucikan dirinya (dari dosa)"],["أَوۡ يَذَّكَّرُ فَتَنفَعَهُ ٱلذِّكۡرَىٰٓ","atau dia (ingin) mendapatkan pengajaran, yang memberi manfaat kepadanya"],["أَمَّا مَنِ ٱسۡتَغۡنَىٰ","Adapun orang yang merasa dirinya serba cukup (pembesar-pembesar Quraisy)"],["فَأَنتَ لَهُۥ تَصَدَّىٰ","maka engkau (Muhammad) memberi perhatian kepadanya"],["وَمَا عَلَيۡكَ أَلَّا يَزَّكَّىٰ","padahal tidak ada (cela) atasmu kalau dia tidak menyucikan diri (beriman)"],["وَأَمَّا مَن جَآءَكَ يَسۡعَىٰ","Dan adapun orang yang datang kepadamu dengan bersegera (untuk mendapatkan pengajaran)"],["وَهُوَ يَخۡشَىٰ","sedang dia takut (kepada Allah)"],["فَأَنتَ عَنۡهُ تَلَهَّىٰ","engkau (Muhammad) malah mengabaikannya"],["كَلَّآ إِنَّهَا تَذۡكِرَةٞ","Sekali-kali jangan (begitu)! Sungguh, (ajaran-ajaran Allah) itu suatu peringatan"],["فَمَن شَآءَ ذَكَرَهُۥ","maka barangsiapa menghendaki, tentulah dia akan memperhatikannya"],["فِي صُحُفٖ مُّكَرَّمَةٖ","di dalam kitab-kitab yang dimuliakan (di sisi Allah)"],["مَّرۡفُوعَةٖ مُّطَهَّرَةِۭ","yang ditinggikan (dan) disucikan"],["بِأَيۡدِي سَفَرَةٖ","di tangan para utusan (malaikat)"],["كِرَامِۭ بَرَرَةٖ","yang mulia lagi berbakti"],["قُتِلَ ٱلۡإِنسَٰنُ مَآ أَكۡفَرَهُۥ","Celakalah manusia! Alangkah kufurnya dia"],["مِنۡ أَيِّ شَيۡءٍ خَلَقَهُۥ","Dari apakah Dia (Allah) menciptakannya"],["مِن نُّطۡفَةٍ خَلَقَهُۥ فَقَدَّرَهُۥ","Dari setetes mani, Dia menciptakannya lalu menentukannya"],["ثُمَّ ٱلسَّبِيلَ يَسَّرَهُۥ","Kemudian jalannya Dia mudahkan"],["ثُمَّ أَمَاتَهُۥ فَأَقۡبَرَهُۥ","kemudian Dia mematikannya lalu menguburkannya"],["ثُمَّ إِذَا شَآءَ أَنشَرَهُۥ","kemudian jika Dia menghendaki, Dia membangkitkannya kembali"],["كَلَّا لَمَّا يَقۡضِ مَآ أَمَرَهُۥ","Sekali-kali jangan (begitu)! Dia (manusia) itu belum melaksanakan apa yang Dia (Allah) perintahkan kepadanya"],["فَلۡيَنظُرِ ٱلۡإِنسَٰنُ إِلَىٰ طَعَامِهِۦٓ","Maka hendaklah manusia itu memperhatikan makanannya"],["أَنَّا صَبَبۡنَا ٱلۡمَآءَ صَبّٗا","Kamilah yang telah mencurahkan air melimpah (dari langit)"],["ثُمَّ شَقَقۡنَا ٱلۡأَرۡضَ شَقّٗا","kemudian Kami belah bumi dengan sebaik-baiknya"],["فَأَنۢبَتۡنَا فِيهَا حَبّٗا","lalu di sana Kami tumbuhkan biji-bijian"],["وَعِنَبٗا وَقَضۡبٗا","dan anggur dan sayur-sayuran"],["وَزَيۡتُونٗا وَنَخۡلٗا","dan zaitun dan pohon kurma"],["وَحَدَآئِقَ غُلۡبٗا","dan kebun-kebun (yang) rindang"],["وَفَٰكِهَةٗ وَأَبّٗا","dan buah-buahan serta rerumputan"],["مَّتَٰعٗا لَّكُمۡ وَلِأَنۡعَٰمِكُمۡ","(Semua itu) untuk kesenanganmu dan untuk hewan-hewan ternakmu"],["فَإِذَا جَآءَتِ ٱلصَّآخَّةُ","Maka apabila datang suara yang memekakkan (tiupan sangkakala yang kedua)"],["يَوۡمَ يَفِرُّ ٱلۡمَرۡءُ مِنۡ أَخِيهِ","pada hari itu manusia lari dari saudaranya"],["وَأُمِّهِۦ وَأَبِيهِ","dan dari ibu dan bapaknya"],["وَصَٰحِبَتِهِۦ وَبَنِيهِ","dan dari istri dan anak-anaknya"],["لِكُلِّ ٱمۡرِيٕٖ مِّنۡهُمۡ يَوۡمَئِذٖ شَأۡنٞ يُغۡنِيهِ","Setiap orang dari mereka pada hari itu mempunyai urusan yang menyibukkannya"],["وُجُوهٞ يَوۡمَئِذٖ مُّسۡفِرَةٞ","Pada hari itu ada wajah-wajah yang berseri-seri"],["ضَاحِكَةٞ مُّسۡتَبۡشِرَةٞ","tertawa dan gembira ria"],["وَوُجُوهٞ يَوۡمَئِذٍ عَلَيۡهَا غَبَرَةٞ","dan pada hari itu ada (pula) wajah-wajah yang tertutup debu (suram)"],["تَرۡهَقُهَا قَتَرَةٌ","tertutup oleh kegelapan (ditimpa kehinaan dan kesusahan)"],["أُوْلَـٰٓئِكَ هُمُ ٱلۡكَفَرَةُ ٱلۡفَجَرَةُ","Mereka itulah orang-orang kafir yang durhaka"]]],[81,"At-Takwir","التكوير","Menggulung",5801,[["إِذَا ٱلشَّمۡسُ كُوِّرَتۡ","Apabila matahari digulung"],["وَإِذَا ٱلنُّجُومُ ٱنكَدَرَتۡ","dan apabila bintang-bintang berjatuhan"],["وَإِذَا ٱلۡجِبَالُ سُيِّرَتۡ","dan apabila gunung-gunung dihancurkan"],["وَإِذَا ٱلۡعِشَارُ عُطِّلَتۡ","dan apabila unta-unta yang bunting ditinggalkan (tidak terurus)"],["وَإِذَا ٱلۡوُحُوشُ حُشِرَتۡ","dan apabila binatang-binatang liar dikumpulkan"],["وَإِذَا ٱلۡبِحَارُ سُجِّرَتۡ","dan apabila lautan dipanaskan"],["وَإِذَا ٱلنُّفُوسُ زُوِّجَتۡ","dan apabila roh-roh dipertemukan (dengan tubuh)"],["وَإِذَا ٱلۡمَوۡءُۥدَةُ سُئِلَتۡ","dan apabila bayi-bayi perempuan yang dikubur hidup-hidup ditanya"],["بِأَيِّ ذَنۢبٖ قُتِلَتۡ","karena dosa apa dia dibunuh"],["وَإِذَا ٱلصُّحُفُ نُشِرَتۡ","Dan apabila lembaran-lembaran (catatan amal) telah dibuka lebar-lebar"],["وَإِذَا ٱلسَّمَآءُ كُشِطَتۡ","dan apabila langit dilenyapkan"],["وَإِذَا ٱلۡجَحِيمُ سُعِّرَتۡ","dan apabila neraka Jahim dinyalakan"],["وَإِذَا ٱلۡجَنَّةُ أُزۡلِفَتۡ","dan apabila surga didekatkan"],["عَلِمَتۡ نَفۡسٞ مَّآ أَحۡضَرَتۡ","setiap jiwa akan mengetahui apa yang telah dikerjakannya"],["فَلَآ أُقۡسِمُ بِٱلۡخُنَّسِ","Aku bersumpah demi bintang-bintang"],["ٱلۡجَوَارِ ٱلۡكُنَّسِ","yang beredar dan terbenam"],["وَٱلَّيۡلِ إِذَا عَسۡعَسَ","demi malam apabila telah larut"],["وَٱلصُّبۡحِ إِذَا تَنَفَّسَ","dan demi subuh apabila telah menyinsing"],["إِنَّهُۥ لَقَوۡلُ رَسُولٖ كَرِيمٖ","sesungguhnya (Alquran) itu benar-benar firman (Allah yang dibawa oleh) utusan yang mulia (Jibril)"],["ذِي قُوَّةٍ عِندَ ذِي ٱلۡعَرۡشِ مَكِينٖ","yang memiliki kekuatan, memiliki kedudukan tinggi di sisi (Allah) yang memiliki Arasy"],["مُّطَاعٖ ثَمَّ أَمِينٖ","yang di sana (di alam malaikat) ditaati dan dipercaya"],["وَمَا صَاحِبُكُم بِمَجۡنُونٖ","Dan temanmu (Muhammad) itu bukanlah orang gila"],["وَلَقَدۡ رَءَاهُ بِٱلۡأُفُقِ ٱلۡمُبِينِ","Dan sungguh, dia (Muhammad) telah melihatnya (Jibril) di ufuk yang terang"],["وَمَا هُوَ عَلَى ٱلۡغَيۡبِ بِضَنِينٖ","Dan Dia (Muhammad) bukanlah seorang yang kikir (enggan) untuk menerangkan yang gaib"],["وَمَا هُوَ بِقَوۡلِ شَيۡطَٰنٖ رَّجِيمٖ","Dan (Alquran) itu bukanlah perkataan setan yang terkutuk"],["فَأَيۡنَ تَذۡهَبُونَ","maka ke manakah kamu akan pergi"],["إِنۡ هُوَ إِلَّا ذِكۡرٞ لِّلۡعَٰلَمِينَ","(Alquran) itu tidak lain adalah peringatan bagi seluruh alam"],["لِمَن شَآءَ مِنكُمۡ أَن يَسۡتَقِيمَ","(yaitu) bagi siapa di antara kamu yang menghendaki menempuh jalan yang lurus"],["وَمَا تَشَآءُونَ إِلَّآ أَن يَشَآءَ ٱللَّهُ رَبُّ ٱلۡعَٰلَمِينَ","Dan kamu tidak dapat menghendaki (menempuh jalan itu) kecuali apabila dikehendaki Allah, Tuhan seluruh alam"]]],[82,"Al-Infitar","الإنفطار","Terbelah",5830,[["إِذَا ٱلسَّمَآءُ ٱنفَطَرَتۡ","Apabila langit terbelah"],["وَإِذَا ٱلۡكَوَاكِبُ ٱنتَثَرَتۡ","dan apabila bintang-bintang jatuh berserakan"],["وَإِذَا ٱلۡبِحَارُ فُجِّرَتۡ","dan apabila lautan dijadikan meluap"],["وَإِذَا ٱلۡقُبُورُ بُعۡثِرَتۡ","dan apabila kuburan-kuburan dibongkar"],["عَلِمَتۡ نَفۡسٞ مَّا قَدَّمَتۡ وَأَخَّرَتۡ","(maka) setiap jiwa akan mengetahui apa yang telah dikerjakan dan yang dilalaikan(nya)"],["يَـٰٓأَيُّهَا ٱلۡإِنسَٰنُ مَا غَرَّكَ بِرَبِّكَ ٱلۡكَرِيمِ","Wahai manusia! Apakah yang telah memperdayakan kamu (berbuat durhaka) terhadap Tuhanmu Yang Maha Pengasih"],["ٱلَّذِي خَلَقَكَ فَسَوَّىٰكَ فَعَدَلَكَ","Yang telah menciptakanmu lalu menyempurnakan kejadianmu dan menjadikan (susunan tubuh)mu seimbang"],["فِيٓ أَيِّ صُورَةٖ مَّا شَآءَ رَكَّبَكَ","dalam bentuk apa saja yang dikehendaki, Dia menyusun tubuhmu"],["كَلَّا بَلۡ تُكَذِّبُونَ بِٱلدِّينِ","Sekali-kali jangan begitu! Bahkan kamu mendustakan hari pembalasan"],["وَإِنَّ عَلَيۡكُمۡ لَحَٰفِظِينَ","Dan sesungguhnya bagi kamu ada (malaikat-malaikat) yang mengawasi (pekerjaanmu)"],["كِرَامٗا كَٰتِبِينَ","yang mulia (di sisi Allah) dan yang mencatat (perbuatanmu)"],["يَعۡلَمُونَ مَا تَفۡعَلُونَ","mereka mengetahui apa yang kamu kerjakan"],["إِنَّ ٱلۡأَبۡرَارَ لَفِي نَعِيمٖ","Sesungguhnya orang-orang yang berbakti benar-benar berada dalam (surga yang penuh) kenikmatan"],["وَإِنَّ ٱلۡفُجَّارَ لَفِي جَحِيمٖ","dan sesungguhnya orang-orang yang durhaka benar-benar berada dalam neraka"],["يَصۡلَوۡنَهَا يَوۡمَ ٱلدِّينِ","Mereka masuk ke dalamnya pada hari pembalasan"],["وَمَا هُمۡ عَنۡهَا بِغَآئِبِينَ","Dan mereka tidak mungkin keluar dari neraka itu"],["وَمَآ أَدۡرَىٰكَ مَا يَوۡمُ ٱلدِّينِ","Dan tahukah kamu apakah hari pembalasan itu"],["ثُمَّ مَآ أَدۡرَىٰكَ مَا يَوۡمُ ٱلدِّينِ","Sekali lagi, tahukah kamu apakah hari pembalasan itu"],["يَوۡمَ لَا تَمۡلِكُ نَفۡسٞ لِّنَفۡسٖ شَيۡـٔٗاۖ وَٱلۡأَمۡرُ يَوۡمَئِذٖ لِّلَّهِ","(Yaitu) pada hari (ketika) seseorang sama sekali tidak berdaya (menolong) orang lain. Dan segala urusan pada hari itu dalam kekuasaan Allah"]]],[83,"Al-Mutaffifin","المطففين","Orang-orang Curang",5849,[["وَيۡلٞ لِّلۡمُطَفِّفِينَ","Celakalah bagi orang-orang yang curang (dalam menakar dan menimbang)"],["ٱلَّذِينَ إِذَا ٱكۡتَالُواْ عَلَى ٱلنَّاسِ يَسۡتَوۡفُونَ","(yaitu) orang-orang yang apabila menerima takaran dari orang lain mereka minta dicukupkan"],["وَإِذَا كَالُوهُمۡ أَو وَّزَنُوهُمۡ يُخۡسِرُونَ","dan apabila mereka menakar atau menimbang (untuk orang lain), mereka mengurangi"],["أَلَا يَظُنُّ أُوْلَـٰٓئِكَ أَنَّهُم مَّبۡعُوثُونَ","Tidakkah mereka itu mengira, bahwa sesungguhnya mereka akan dibangkitkan"],["لِيَوۡمٍ عَظِيمٖ","pada suatu hari yang besar"],["يَوۡمَ يَقُومُ ٱلنَّاسُ لِرَبِّ ٱلۡعَٰلَمِينَ","(yaitu) pada hari (ketika) semua orang bangkit menghadap Tuhan seluruh alam"],["كَلَّآ إِنَّ كِتَٰبَ ٱلۡفُجَّارِ لَفِي سِجِّينٖ","Sekali-kali jangan begitu! Sesungguhnya catatan orang yang durhaka benar-benar tersimpan dalam Sijjīn"],["وَمَآ أَدۡرَىٰكَ مَا سِجِّينٞ","Dan tahukah engkau apakah Sijjīn itu"],["كِتَٰبٞ مَّرۡقُومٞ","(Yaitu) Kitab yang berisi catatan (amal)"],["وَيۡلٞ يَوۡمَئِذٖ لِّلۡمُكَذِّبِينَ","Celakalah pada hari itu, bagi orang-orang yang mendustakan"],["ٱلَّذِينَ يُكَذِّبُونَ بِيَوۡمِ ٱلدِّينِ","(yaitu) orang-orang yang mendustakannya (hari pembalasan)"],["وَمَا يُكَذِّبُ بِهِۦٓ إِلَّا كُلُّ مُعۡتَدٍ أَثِيمٍ","Dan tidak ada yang mendustakannya (hari pembalasan) kecuali setiap orang yang melampaui batas dan berdosa"],["إِذَا تُتۡلَىٰ عَلَيۡهِ ءَايَٰتُنَا قَالَ أَسَٰطِيرُ ٱلۡأَوَّلِينَ","yang apabila dibacakan kepadanya ayat-ayat Kami, dia berkata, \"Itu adalah dongeng orang-orang dahulu"],["كَلَّاۖ بَلۡۜ رَانَ عَلَىٰ قُلُوبِهِم مَّا كَانُواْ يَكۡسِبُونَ","Sekali-kali tidak! Bahkan apa yang mereka kerjakan itu telah menutupi hati mereka"],["كَلَّآ إِنَّهُمۡ عَن رَّبِّهِمۡ يَوۡمَئِذٖ لَّمَحۡجُوبُونَ","(Sekali-kali tidak!901) Sesungguhnya mereka pada hari itu benar-benar terhalang dari (melihat) Tuhannya"],["ثُمَّ إِنَّهُمۡ لَصَالُواْ ٱلۡجَحِيمِ","Kemudian, sesungguhnya mereka benar-benar masuk neraka"],["ثُمَّ يُقَالُ هَٰذَا ٱلَّذِي كُنتُم بِهِۦ تُكَذِّبُونَ","Kemudian, dikatakan (kepada mereka), \"Inilah (azab) yang dahulu kamu dustakan"],["كَلَّآ إِنَّ كِتَٰبَ ٱلۡأَبۡرَارِ لَفِي عِلِّيِّينَ","Sekali-kali tidak! Sesungguhnya catatan orang-orang yang berbakti benar-benar tersimpan dalam 'Illiyyīn"],["وَمَآ أَدۡرَىٰكَ مَا عِلِّيُّونَ","Dan tahukah engkau apakah 'Illiyyīn itu"],["كِتَٰبٞ مَّرۡقُومٞ","(Yaitu) Kitab yang berisi catatan (amal)"],["يَشۡهَدُهُ ٱلۡمُقَرَّبُونَ","yang disaksikan oleh (malaikat-malaikat) yang didekatkan (kepada Allah)"],["إِنَّ ٱلۡأَبۡرَارَ لَفِي نَعِيمٍ","Sesungguhnya orang-orang yang berbakti benar-benar berada dalam (surga yang penuh) kenikmatan"],["عَلَى ٱلۡأَرَآئِكِ يَنظُرُونَ","mereka (duduk) di atas dipan-dipan melepas pandangan"],["تَعۡرِفُ فِي وُجُوهِهِمۡ نَضۡرَةَ ٱلنَّعِيمِ","Kamu dapat mengetahui dari wajah mereka kesenangan hidup yang penuh kenikmatan"],["يُسۡقَوۡنَ مِن رَّحِيقٖ مَّخۡتُومٍ","Mereka diberi minum dari khamar murni (tidak memabukkan) yang (tempatnya) masih dilak (disegel)"],["خِتَٰمُهُۥ مِسۡكٞۚ وَفِي ذَٰلِكَ فَلۡيَتَنَافَسِ ٱلۡمُتَنَٰفِسُونَ","laknya dari kasturi. Dan untuk yang demikian itu hendaknya orang berlomba-lomba"],["وَمِزَاجُهُۥ مِن تَسۡنِيمٍ","Dan campurannya dari tasnīm"],["عَيۡنٗا يَشۡرَبُ بِهَا ٱلۡمُقَرَّبُونَ","(yaitu) mata air yang diminum oleh mereka yang dekat (kepada Allah)"],["إِنَّ ٱلَّذِينَ أَجۡرَمُواْ كَانُواْ مِنَ ٱلَّذِينَ ءَامَنُواْ يَضۡحَكُونَ","Sesungguhnya orang-orang yang berdosa, adalah mereka yang dahulu menertawakan orang-orang yang beriman"],["وَإِذَا مَرُّواْ بِهِمۡ يَتَغَامَزُونَ","Dan apabila mereka (orang-orang yang beriman) melintas di hadapan mereka, mereka saling mengedip-ngedipkan matanya"],["وَإِذَا ٱنقَلَبُوٓاْ إِلَىٰٓ أَهۡلِهِمُ ٱنقَلَبُواْ فَكِهِينَ","dan apabila kembali kepada kaumnya, mereka kembali dengan gembira ria"],["وَإِذَا رَأَوۡهُمۡ قَالُوٓاْ إِنَّ هَـٰٓؤُلَآءِ لَضَآلُّونَ","Dan apabila mereka melihat (orang-orang mukmin), mereka mengatakan, \"Sesungguhnya mereka benar-benar orang-orang sesat"],["وَمَآ أُرۡسِلُواْ عَلَيۡهِمۡ حَٰفِظِينَ","padahal (orang-orang yang berdosa itu), mereka tidak diutus sebagai penjaga (orang-orang mukmin)"],["فَٱلۡيَوۡمَ ٱلَّذِينَ ءَامَنُواْ مِنَ ٱلۡكُفَّارِ يَضۡحَكُونَ","Maka pada hari ini, orang-orang yang beriman yang menertawakan orang-orang kafir"],["عَلَى ٱلۡأَرَآئِكِ يَنظُرُونَ","mereka (duduk) di atas dipan-dipan melepas pandangan"],["هَلۡ ثُوِّبَ ٱلۡكُفَّارُ مَا كَانُواْ يَفۡعَلُونَ","Apakah orang-orang kafir itu diberi balasan (hukuman) terhadap apa yang telah mereka perbuat"]]],[84,"Al-Inshiqaq","الإنشقاق","Terbelah",5885,[["إِذَا ٱلسَّمَآءُ ٱنشَقَّتۡ","Apabila langit terbelah"],["وَأَذِنَتۡ لِرَبِّهَا وَحُقَّتۡ","dan patuh kepada Tuhannya, dan sudah semestinya patuh"],["وَإِذَا ٱلۡأَرۡضُ مُدَّتۡ","dan apabila bumi diratakan"],["وَأَلۡقَتۡ مَا فِيهَا وَتَخَلَّتۡ","dan memuntahkan apa yang ada di dalamnya dan menjadi kosong"],["وَأَذِنَتۡ لِرَبِّهَا وَحُقَّتۡ","dan patuh kepada Tuhannya, dan sudah semestinya patuh"],["يَـٰٓأَيُّهَا ٱلۡإِنسَٰنُ إِنَّكَ كَادِحٌ إِلَىٰ رَبِّكَ كَدۡحٗا فَمُلَٰقِيهِ","Wahai manusia! Sesungguhnya kamu telah bekerja keras menuju Tuhanmu, maka kamu akan menemui-Nya"],["فَأَمَّا مَنۡ أُوتِيَ كِتَٰبَهُۥ بِيَمِينِهِۦ","Maka adapun orang yang catatanya diberikan dari sebelah kanannya"],["فَسَوۡفَ يُحَاسَبُ حِسَابٗا يَسِيرٗا","maka dia akan diperiksa dengan pemeriksaan yang mudah"],["وَيَنقَلِبُ إِلَىٰٓ أَهۡلِهِۦ مَسۡرُورٗا","dan dia akan kembali kepada keluarganya (yang sama-sama beriman) dengan gembira"],["وَأَمَّا مَنۡ أُوتِيَ كِتَٰبَهُۥ وَرَآءَ ظَهۡرِهِۦ","Dan adapun orang yang catatannya diberikan dari arah belakang"],["فَسَوۡفَ يَدۡعُواْ ثُبُورٗا","maka dia akan berteriak, \"Celakalah aku"],["وَيَصۡلَىٰ سَعِيرًا","Dan dia akan masuk ke dalam api yang menyala-nyala (neraka)"],["إِنَّهُۥ كَانَ فِيٓ أَهۡلِهِۦ مَسۡرُورًا","Sungguh, dia dahulu (di dunia) bergembira di kalangan keluarganya (yang sama-sama kafir)"],["إِنَّهُۥ ظَنَّ أَن لَّن يَحُورَ","Sesungguhnya dia mengira bahwa dia tidak akan kembali (kepada Tuhannya)"],["بَلَىٰٓۚ إِنَّ رَبَّهُۥ كَانَ بِهِۦ بَصِيرٗا","Tidak demikian, sesungguhnya Tuhannya selalu melihatnya"],["فَلَآ أُقۡسِمُ بِٱلشَّفَقِ","Maka Aku bersumpah demi cahaya merah pada waktu senja"],["وَٱلَّيۡلِ وَمَا وَسَقَ","demi malam dan apa yang diselubunginya"],["وَٱلۡقَمَرِ إِذَا ٱتَّسَقَ","demi bulan apabila jadi purnama"],["لَتَرۡكَبُنَّ طَبَقًا عَن طَبَقٖ","sungguh, akan kamu jalani tingkat demi tingkat (dalam kehidupan)"],["فَمَا لَهُمۡ لَا يُؤۡمِنُونَ","Maka mengapa mereka tidak mau beriman"],["وَإِذَا قُرِئَ عَلَيۡهِمُ ٱلۡقُرۡءَانُ لَا يَسۡجُدُونَۤ۩","Dan apabila Alquran dibacakan kepada mereka, mereka tidak (mau) bersujud"],["بَلِ ٱلَّذِينَ كَفَرُواْ يُكَذِّبُونَ","bahkan orang-orang kafir itu mendustakan-(nya)"],["وَٱللَّهُ أَعۡلَمُ بِمَا يُوعُونَ","Dan Allah lebih mengetahui apa yang mereka sembunyikan (dalam hati mereka)"],["فَبَشِّرۡهُم بِعَذَابٍ أَلِيمٍ","Maka sampaikanlah kepada mereka (ancaman) azab yang pedih"],["إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ لَهُمۡ أَجۡرٌ غَيۡرُ مَمۡنُونِۭ","kecuali orang-orang yang beriman dan mengerjakan kebajikan, mereka akan mendapat pahala yang tidak putus-putusnya"]]],[85,"Al-Buruj","البروج","Gugusan Bintang",5910,[["وَٱلسَّمَآءِ ذَاتِ ٱلۡبُرُوجِ","Demi langit yang mempunyai gugusan bintang"],["وَٱلۡيَوۡمِ ٱلۡمَوۡعُودِ","dan demi hari yang dijanjikan"],["وَشَاهِدٖ وَمَشۡهُودٖ","Demi yang menyaksikan dan yang disaksikan"],["قُتِلَ أَصۡحَٰبُ ٱلۡأُخۡدُودِ","Binasalah orang-orang yang membuat parit (yaitu para pembesar Najran di Yaman)"],["ٱلنَّارِ ذَاتِ ٱلۡوَقُودِ","yang berapi (yang mempunyai) kayu bakar"],["إِذۡ هُمۡ عَلَيۡهَا قُعُودٞ","ketika mereka duduk di sekitarnya"],["وَهُمۡ عَلَىٰ مَا يَفۡعَلُونَ بِٱلۡمُؤۡمِنِينَ شُهُودٞ","sedang mereka menyaksikan apa yang mereka perbuat terhadap orang-orang mukmin"],["وَمَا نَقَمُواْ مِنۡهُمۡ إِلَّآ أَن يُؤۡمِنُواْ بِٱللَّهِ ٱلۡعَزِيزِ ٱلۡحَمِيدِ","Dan mereka menyiksa orang-orang mukmin itu hanya karena (orang-orang mukmin itu) beriman kepada Allah Yang Mahaperkasa, Maha Terpuji"],["ٱلَّذِي لَهُۥ مُلۡكُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِۚ وَٱللَّهُ عَلَىٰ كُلِّ شَيۡءٖ شَهِيدٌ","yang memiliki kerajaan langit dan bumi. Dan Allah Maha Menyaksikan segala sesuatu"],["إِنَّ ٱلَّذِينَ فَتَنُواْ ٱلۡمُؤۡمِنِينَ وَٱلۡمُؤۡمِنَٰتِ ثُمَّ لَمۡ يَتُوبُواْ فَلَهُمۡ عَذَابُ جَهَنَّمَ وَلَهُمۡ عَذَابُ ٱلۡحَرِيقِ","Sungguh, orang-orang yang mendatangkan cobaan (bencana, membunuh, menyiksa) kepada orang-orang mukmin laki-laki dan perempuan lalu mereka tidak bertobat, maka mereka akan mendapat azab Jahanam dan mereka akan mendapat azab (neraka) yang membakar"],["إِنَّ ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ لَهُمۡ جَنَّـٰتٞ تَجۡرِي مِن تَحۡتِهَا ٱلۡأَنۡهَٰرُۚ ذَٰلِكَ ٱلۡفَوۡزُ ٱلۡكَبِيرُ","Sungguh, orang-orang yang beriman dan mengerjakan kebajikan, mereka akan mendapat surga yang mengalir di bawahnya sungai-sungai, itulah kemenangan yang agung"],["إِنَّ بَطۡشَ رَبِّكَ لَشَدِيدٌ","Sungguh, azab Tuhanmu sangat keras"],["إِنَّهُۥ هُوَ يُبۡدِئُ وَيُعِيدُ","Sungguh, Dialah yang memulai penciptaan (makhluk) dan yang menghidupkannya (kembali)"],["وَهُوَ ٱلۡغَفُورُ ٱلۡوَدُودُ","Dan Dialah Yang Maha Pengampun, Maha Pengasih"],["ذُو ٱلۡعَرۡشِ ٱلۡمَجِيدُ","Yang memiliki Arasy, lagi Mahamulia"],["فَعَّالٞ لِّمَا يُرِيدُ","Mahakuasa berbuat apa yang Dia kehendaki"],["هَلۡ أَتَىٰكَ حَدِيثُ ٱلۡجُنُودِ","Sudahkah sampai kepadamu berita tentang bala tentara (penentang)"],["فِرۡعَوۡنَ وَثَمُودَ","(yaitu) Fir'aun dan Samud"],["بَلِ ٱلَّذِينَ كَفَرُواْ فِي تَكۡذِيبٖ","Memang orang-orang kafir (selalu) mendustakan"],["وَٱللَّهُ مِن وَرَآئِهِم مُّحِيطُۢ","padahal Allah mengepung dari belakang mereka (sehingga tidak dapat lolos)"],["بَلۡ هُوَ قُرۡءَانٞ مَّجِيدٞ","Bahkan (yang didustakan itu) ialah Alquran yang mulia"],["فِي لَوۡحٖ مَّحۡفُوظِۭ","yang (tersimpan) dalam (tempat) yang terjaga (Lauḥ Maḥfūẓ)"]]],[86,"At-Tariq","الطارق","Yang Datang di Malam Hari",5932,[["وَٱلسَّمَآءِ وَٱلطَّارِقِ","Demi langit dan yang datang pada malam hari"],["وَمَآ أَدۡرَىٰكَ مَا ٱلطَّارِقُ","Dan tahukah kamu apakah yang datang pada malam hari itu"],["ٱلنَّجۡمُ ٱلثَّاقِبُ","(Yaitu) bintang yang bersinar tajam"],["إِن كُلُّ نَفۡسٖ لَّمَّا عَلَيۡهَا حَافِظٞ","setiap orang pasti ada penjaganya"],["فَلۡيَنظُرِ ٱلۡإِنسَٰنُ مِمَّ خُلِقَ","Maka hendaklah manusia memperhatikan dari apa dia diciptakan"],["خُلِقَ مِن مَّآءٖ دَافِقٖ","Dia diciptakan dari air (mani) yang terpancar"],["يَخۡرُجُ مِنۢ بَيۡنِ ٱلصُّلۡبِ وَٱلتَّرَآئِبِ","yang keluar dari antara tulang punggung (sulbi) dan tulang dada"],["إِنَّهُۥ عَلَىٰ رَجۡعِهِۦ لَقَادِرٞ","Sungguh, Allah benar-benar kuasa untuk mengembalikannya (hidup setelah mati)"],["يَوۡمَ تُبۡلَى ٱلسَّرَآئِرُ","Pada hari ditampakkan segala rahasia"],["فَمَا لَهُۥ مِن قُوَّةٖ وَلَا نَاصِرٖ","maka manusia tidak lagi mempunyai suatu kekuatan dan tidak (pula) ada penolong"],["وَٱلسَّمَآءِ ذَاتِ ٱلرَّجۡعِ","Demi langit yang mengandung hujan"],["وَٱلۡأَرۡضِ ذَاتِ ٱلصَّدۡعِ","dan bumi yang mempunyai tumbuh-tumbuhan"],["إِنَّهُۥ لَقَوۡلٞ فَصۡلٞ","sungguh, (Alquran) itu benar-benar firman pemisah (antara yang hak dan yang batil)"],["وَمَا هُوَ بِٱلۡهَزۡلِ","dan (Alquran) itu bukanlah senda gurauan"],["إِنَّهُمۡ يَكِيدُونَ كَيۡدٗا","Sungguh, mereka (orang kafir) merencanakan tipu daya yang jahat"],["وَأَكِيدُ كَيۡدٗا","dan Aku pun membuat rencana (tipu daya) yang jitu"],["فَمَهِّلِ ٱلۡكَٰفِرِينَ أَمۡهِلۡهُمۡ رُوَيۡدَۢا","Karena itu berilah penangguhan kepada orang-orang kafir. Berilah mereka kesempatan untuk sementara waktu"]]],[87,"Al-A'la","الأعلى","Yang Paling Tinggi",5949,[["سَبِّحِ ٱسۡمَ رَبِّكَ ٱلۡأَعۡلَى","Sucikanlah nama Tuhanmu Yang Mahatinggi"],["ٱلَّذِي خَلَقَ فَسَوَّىٰ","yang menciptakan, lalu menyempurnakan (penciptaan-Nya)"],["وَٱلَّذِي قَدَّرَ فَهَدَىٰ","yang menentukan kadar (masing-masing) dan memberi petunjuk"],["وَٱلَّذِيٓ أَخۡرَجَ ٱلۡمَرۡعَىٰ","dan Yang menumbuhkan rerumputan"],["فَجَعَلَهُۥ غُثَآءً أَحۡوَىٰ","lalu dijadikan-Nya (rumput-rumput) itu kering kehitam-hitaman"],["سَنُقۡرِئُكَ فَلَا تَنسَىٰٓ","Kami akan membacakan (Alquran) kepadamu (Muhammad) sehingga engkau tidak akan lupa"],["إِلَّا مَا شَآءَ ٱللَّهُۚ إِنَّهُۥ يَعۡلَمُ ٱلۡجَهۡرَ وَمَا يَخۡفَىٰ","kecuali jika Allah menghendaki. Sungguh, Dia mengetahui yang terang dan yang tersembunyi"],["وَنُيَسِّرُكَ لِلۡيُسۡرَىٰ","Dan Kami akan memudahkan bagimu ke jalan kemudahan (mencapai kebahagian dunia dan akhirat)"],["فَذَكِّرۡ إِن نَّفَعَتِ ٱلذِّكۡرَىٰ","oleh sebab itu berikanlah peringatan, karena peringatan itu bermanfaat"],["سَيَذَّكَّرُ مَن يَخۡشَىٰ","orang yang takut (kepada Allah) akan mendapat pelajaran"],["وَيَتَجَنَّبُهَا ٱلۡأَشۡقَى","dan orang yang celaka (kafir) akan menjauhinya"],["ٱلَّذِي يَصۡلَى ٱلنَّارَ ٱلۡكُبۡرَىٰ","(yaitu) orang yang akan memasuki api yang besar (neraka)"],["ثُمَّ لَا يَمُوتُ فِيهَا وَلَا يَحۡيَىٰ","selanjutnya dia di sana tidak mati dan tidak (pula) hidup"],["قَدۡ أَفۡلَحَ مَن تَزَكَّىٰ","Sungguh beruntung orang yang menyucikan diri (dengan beriman)"],["وَذَكَرَ ٱسۡمَ رَبِّهِۦ فَصَلَّىٰ","dan mengingat nama Tuhannya, lalu dia salat"],["بَلۡ تُؤۡثِرُونَ ٱلۡحَيَوٰةَ ٱلدُّنۡيَا","Sedangkan kamu (orang-orang kafir) memilih kehidupan dunia"],["وَٱلۡأٓخِرَةُ خَيۡرٞ وَأَبۡقَىٰٓ","padahal kehidupan akhirat itu lebih baik dan lebih kekal"],["إِنَّ هَٰذَا لَفِي ٱلصُّحُفِ ٱلۡأُولَىٰ","Sesungguhnya ini terdapat dalam kitab-kitab yang dahulu"],["صُحُفِ إِبۡرَٰهِيمَ وَمُوسَىٰ","(yaitu) kitab-kitab Ibrahim dan Musa"]]],[88,"Al-Ghashiyah","الغاشية","Hari Pembalasan",5968,[["هَلۡ أَتَىٰكَ حَدِيثُ ٱلۡغَٰشِيَةِ","Sudahkah sampai kepadamu berita tentang (hari Kiamat)"],["وُجُوهٞ يَوۡمَئِذٍ خَٰشِعَةٌ","Pada hari itu banyak wajah yang tertunduk hina"],["عَامِلَةٞ نَّاصِبَةٞ","(karena) bekerja keras lagi kepayahan"],["تَصۡلَىٰ نَارًا حَامِيَةٗ","mereka memasuki api yang sangat panas (neraka)"],["تُسۡقَىٰ مِنۡ عَيۡنٍ ءَانِيَةٖ","diberi minum dari sumber mata air yang sangat panas"],["لَّيۡسَ لَهُمۡ طَعَامٌ إِلَّا مِن ضَرِيعٖ","Tidak ada makanan bagi mereka selain dari pohon yang berduri"],["لَّا يُسۡمِنُ وَلَا يُغۡنِي مِن جُوعٖ","yang tidak menggemukkan dan tidak menghilangkan lapar"],["وُجُوهٞ يَوۡمَئِذٖ نَّاعِمَةٞ","Pada hari itu banyak (pula) wajah yang berseri-seri"],["لِّسَعۡيِهَا رَاضِيَةٞ","merasa senang karena usahanya (sendiri)"],["فِي جَنَّةٍ عَالِيَةٖ","(mereka) dalam surga yang tinggi"],["لَّا تَسۡمَعُ فِيهَا لَٰغِيَةٗ","di sana (kamu) tidak mendengar perkataan yang tidak berguna"],["فِيهَا عَيۡنٞ جَارِيَةٞ","Di sana ada mata air yang mengalir"],["فِيهَا سُرُرٞ مَّرۡفُوعَةٞ","Di sana ada dipan-dipan yang ditinggikan"],["وَأَكۡوَابٞ مَّوۡضُوعَةٞ","dan gelas-gelas yang tersedia (di dekatnya)"],["وَنَمَارِقُ مَصۡفُوفَةٞ","dan bantal-bantal sandaran yang tersusun"],["وَزَرَابِيُّ مَبۡثُوثَةٌ","dan permadani-permadani yang terhampar"],["أَفَلَا يَنظُرُونَ إِلَى ٱلۡإِبِلِ كَيۡفَ خُلِقَتۡ","Maka tidakkah mereka memperhatikan unta, bagaimana diciptakan"],["وَإِلَى ٱلسَّمَآءِ كَيۡفَ رُفِعَتۡ","Dan langit, bagaimana ditinggikan"],["وَإِلَى ٱلۡجِبَالِ كَيۡفَ نُصِبَتۡ","Dan gunung-gunung bagaimana ditegakkan"],["وَإِلَى ٱلۡأَرۡضِ كَيۡفَ سُطِحَتۡ","Dan bumi bagaimana dihamparkan"],["فَذَكِّرۡ إِنَّمَآ أَنتَ مُذَكِّرٞ","Maka berilah peringatan, karena sesungguhnya engkau (Muhammad) hanyalah pemberi peringatan"],["لَّسۡتَ عَلَيۡهِم بِمُصَيۡطِرٍ","Engkau bukanlah orang yang berkuasa atas mereka"],["إِلَّا مَن تَوَلَّىٰ وَكَفَرَ","kecuali (jika ada) orang yang berpaling dan kafir"],["فَيُعَذِّبُهُ ٱللَّهُ ٱلۡعَذَابَ ٱلۡأَكۡبَرَ","maka Allah akan mengazabnya dengan azab yang besar"],["إِنَّ إِلَيۡنَآ إِيَابَهُمۡ","Sungguh, kepada Kami lah mereka kembali"],["ثُمَّ إِنَّ عَلَيۡنَا حِسَابَهُم","kemudian sesungguhnya (kewajiban) Kami lah membuat perhitungan atas mereka"]]],[89,"Al-Fajr","الفجر","Fajar",5994,[["وَٱلۡفَجۡرِ","Demi fajar"],["وَلَيَالٍ عَشۡرٖ","demi malam yang sepuluh"],["وَٱلشَّفۡعِ وَٱلۡوَتۡرِ","demi yang genap dan yang ganjil"],["وَٱلَّيۡلِ إِذَا يَسۡرِ","demi malam apabila berlalu"],["هَلۡ فِي ذَٰلِكَ قَسَمٞ لِّذِي حِجۡرٍ","Adakah pada yang demikian itu terdapat sumpah (yang dapat diterima) bagi orang-orang yang berakal"],["أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِعَادٍ","Tidakkah engkau (Muhammad) memperhatikan bagaimana Tuhanmu berbuat terhadap (kaum) 'Ād"],["إِرَمَ ذَاتِ ٱلۡعِمَادِ","(yaitu) penduduk Iram (ibukota kaum 'Ād) yang mempunyai bangunan-bangunan yang tinggi"],["ٱلَّتِي لَمۡ يُخۡلَقۡ مِثۡلُهَا فِي ٱلۡبِلَٰدِ","yang belum pernah dibangun (suatu kota) seperti itu, di negeri-negeri lain"],["وَثَمُودَ ٱلَّذِينَ جَابُواْ ٱلصَّخۡرَ بِٱلۡوَادِ","dan (terhadap) kaum Samud yang memotong batu-batu besar di lembah"],["وَفِرۡعَوۡنَ ذِي ٱلۡأَوۡتَادِ","dan (terhadap) Fir'aun yang mempunyai pasak-pasak (bangunan yang besar)"],["ٱلَّذِينَ طَغَوۡاْ فِي ٱلۡبِلَٰدِ","yang berbuat sewenang-wenang dalam negeri"],["فَأَكۡثَرُواْ فِيهَا ٱلۡفَسَادَ","lalu mereka banyak berbuat kerusakan dalam negeri itu"],["فَصَبَّ عَلَيۡهِمۡ رَبُّكَ سَوۡطَ عَذَابٍ","karena itu Tuhanmu menimpakan cemeti azab kepada mereka"],["إِنَّ رَبَّكَ لَبِٱلۡمِرۡصَادِ","sungguh, Tuhanmu benar-benar mengawasi"],["فَأَمَّا ٱلۡإِنسَٰنُ إِذَا مَا ٱبۡتَلَىٰهُ رَبُّهُۥ فَأَكۡرَمَهُۥ وَنَعَّمَهُۥ فَيَقُولُ رَبِّيٓ أَكۡرَمَنِ","Adapun manusia, apabila Tuhan mengujinya lalu memuliakannya dan memberinya kesenangan, maka dia berkata, \"Tuhanku telah memuliakanku"],["وَأَمَّآ إِذَا مَا ٱبۡتَلَىٰهُ فَقَدَرَ عَلَيۡهِ رِزۡقَهُۥ فَيَقُولُ رَبِّيٓ أَهَٰنَنِ","Namun apabila Tuhan mengujinya lalu membatasi rezekinya, maka dia berkata, \"Tuhanku telah menghinaku"],["كَلَّاۖ بَل لَّا تُكۡرِمُونَ ٱلۡيَتِيمَ","Sekali-kali tidak! Bahkan kamu tidak memuliakan anak yatim"],["وَلَا تَحَـٰٓضُّونَ عَلَىٰ طَعَامِ ٱلۡمِسۡكِينِ","dan kamu tidak saling mengajak memberi makan orang miskin"],["وَتَأۡكُلُونَ ٱلتُّرَاثَ أَكۡلٗا لَّمّٗا","sedangkan kamu memakan harta warisan dengan cara mencampurbaurkan (yang halal dan yang haram)"],["وَتُحِبُّونَ ٱلۡمَالَ حُبّٗا جَمّٗا","dan kamu mencintai harta dengan kecintaan yang berlebihan"],["كَلَّآۖ إِذَا دُكَّتِ ٱلۡأَرۡضُ دَكّٗا دَكّٗا","Sekali-kali tidak! Apabila bumi diguncangkan berturut-turut (berbenturan)"],["وَجَآءَ رَبُّكَ وَٱلۡمَلَكُ صَفّٗا صَفّٗا","dan datanglah Tuhanmu; dan malaikat berbaris-baris"],["وَجِاْيٓءَ يَوۡمَئِذِۭ بِجَهَنَّمَۚ يَوۡمَئِذٖ يَتَذَكَّرُ ٱلۡإِنسَٰنُ وَأَنَّىٰ لَهُ ٱلذِّكۡرَىٰ","dan pada hari itu diperlihatkan neraka Jahanam; pada hari itu sadarlah manusia, tetapi tidak berguna lagi baginya kesadaran itu"],["يَقُولُ يَٰلَيۡتَنِي قَدَّمۡتُ لِحَيَاتِي","Dia berkata, \"Alangkah baiknya sekiranya dahulu aku mengerjakan (kebajikan) untuk hidupku ini"],["فَيَوۡمَئِذٖ لَّا يُعَذِّبُ عَذَابَهُۥٓ أَحَدٞ","Maka pada hari itu tidak ada seorang pun yang mengazab seperti azab-Nya (yang adil)"],["وَلَا يُوثِقُ وَثَاقَهُۥٓ أَحَدٞ","dan tidak ada seorang pun yang mengikat seperti ikatan-Nya"],["يَـٰٓأَيَّتُهَا ٱلنَّفۡسُ ٱلۡمُطۡمَئِنَّةُ","Wahai jiwa yang tenang"],["ٱرۡجِعِيٓ إِلَىٰ رَبِّكِ رَاضِيَةٗ مَّرۡضِيَّةٗ","Kembalilah kepada Tuhanmu dengan hati yang rida dan diridai-Nya"],["فَٱدۡخُلِي فِي عِبَٰدِي","Maka masuklah ke dalam golongan hamba-hamba-Ku"],["وَٱدۡخُلِي جَنَّتِي","dan masuklah ke dalam surga-Ku"]]],[90,"Al-Balad","البلد","Negeri",6024,[["لَآ أُقۡسِمُ بِهَٰذَا ٱلۡبَلَدِ","Aku bersumpah dengan negeri ini (Mekkah)"],["وَأَنتَ حِلُّۢ بِهَٰذَا ٱلۡبَلَدِ","dan engkau (Muhammad), bertempat di negeri (Mekkah) ini"],["وَوَالِدٖ وَمَا وَلَدَ","dan demi (pertalian) bapak dan anaknya"],["لَقَدۡ خَلَقۡنَا ٱلۡإِنسَٰنَ فِي كَبَدٍ","Sungguh, Kami telah menciptakan manusia berada dalam susah payah"],["أَيَحۡسَبُ أَن لَّن يَقۡدِرَ عَلَيۡهِ أَحَدٞ","Apakah dia (manusia) itu mengira bahwa tidak ada sesuatu pun yang berkuasa atasnya"],["يَقُولُ أَهۡلَكۡتُ مَالٗا لُّبَدًا","Dia mengatakan, \"Aku telah menghabiskan harta yang banyak"],["أَيَحۡسَبُ أَن لَّمۡ يَرَهُۥٓ أَحَدٌ","Apakah dia mengira bahwa tidak ada sesuatu pun yang melihatnya"],["أَلَمۡ نَجۡعَل لَّهُۥ عَيۡنَيۡنِ","Bukankah Kami telah menjadikan untuknya sepasang mata"],["وَلِسَانٗا وَشَفَتَيۡنِ","dan lidah dan sepasang bibir"],["وَهَدَيۡنَٰهُ ٱلنَّجۡدَيۡنِ","Dan Kami telah menunjukkan kepadanya dua jalan (kebajikkan dan kejahatan)"],["فَلَا ٱقۡتَحَمَ ٱلۡعَقَبَةَ","Tetapi dia tidak menempuh jalan yang mendaki dan sukar"],["وَمَآ أَدۡرَىٰكَ مَا ٱلۡعَقَبَةُ","Dan tahukah kamu apakah jalan yang mendaki dan sukar itu"],["فَكُّ رَقَبَةٍ","(Yaitu) membebaskan budak (hamba sahaya)"],["أَوۡ إِطۡعَٰمٞ فِي يَوۡمٖ ذِي مَسۡغَبَةٖ","atau memberi makan pada hari terjadi kelaparan"],["يَتِيمٗا ذَا مَقۡرَبَةٍ","(kepada) anak yatim yang ada hubungan kerabat"],["أَوۡ مِسۡكِينٗا ذَا مَتۡرَبَةٖ","atau orang miskin yang sangat fakir"],["ثُمَّ كَانَ مِنَ ٱلَّذِينَ ءَامَنُواْ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ وَتَوَاصَوۡاْ بِٱلۡمَرۡحَمَةِ","Kemudian dia termasuk orang-orang yang beriman, dan saling berpesan untuk bersabar dan saling berpesan untuk berkasih sayang"],["أُوْلَـٰٓئِكَ أَصۡحَٰبُ ٱلۡمَيۡمَنَةِ","Mereka (orang-orang yang beriman dan saling berpesan itu) adalah golongan kanan"],["وَٱلَّذِينَ كَفَرُواْ بِـَٔايَٰتِنَا هُمۡ أَصۡحَٰبُ ٱلۡمَشۡـَٔمَةِ","Dan orang-orang yang kafir kepada ayat-ayat Kami, mereka itu adalah golongan kiri"],["عَلَيۡهِمۡ نَارٞ مُّؤۡصَدَةُۢ","Mereka berada dalam neraka yang ditutup rapat"]]],[91,"Ash-Shams","الشمس","Matahari",6044,[["وَٱلشَّمۡسِ وَضُحَىٰهَا","Demi matahari dan sinarnya pada pagi hari"],["وَٱلۡقَمَرِ إِذَا تَلَىٰهَا","demi bulan apabila mengiringinya"],["وَٱلنَّهَارِ إِذَا جَلَّىٰهَا","demi siang apabila menampakkannya"],["وَٱلَّيۡلِ إِذَا يَغۡشَىٰهَا","demi malam apabila menutupinya (gelap gulita)"],["وَٱلسَّمَآءِ وَمَا بَنَىٰهَا","demi langit serta perancangannya (yang menakjubkan)"],["وَٱلۡأَرۡضِ وَمَا طَحَىٰهَا","demi bumi serta penghamparannya"],["وَنَفۡسٖ وَمَا سَوَّىٰهَا","demi jiwa serta penyempurnaan (ciptaan)nya"],["فَأَلۡهَمَهَا فُجُورَهَا وَتَقۡوَىٰهَا","maka Dia mengilhamkan kepadanya (jalan) kejahatan dan ketakwaannya"],["قَدۡ أَفۡلَحَ مَن زَكَّىٰهَا","sungguh beruntung orang yang menyucikannya (jiwa itu)"],["وَقَدۡ خَابَ مَن دَسَّىٰهَا","dan sungguh rugi orang yang mengotorinya"],["كَذَّبَتۡ ثَمُودُ بِطَغۡوَىٰهَآ","(Kaum) Samud telah mendustakan (rasulnya) karena mereka melampaui batas (zalim)"],["إِذِ ٱنۢبَعَثَ أَشۡقَىٰهَا","ketika bangkit orang yang paling celaka di antara mereka"],["فَقَالَ لَهُمۡ رَسُولُ ٱللَّهِ نَاقَةَ ٱللَّهِ وَسُقۡيَٰهَا","lalu Rasul Allah (Saleh) berkata kepada mereka, \"(Biarkanlah) unta betina dari Allah ini dengan minumannya"],["فَكَذَّبُوهُ فَعَقَرُوهَا فَدَمۡدَمَ عَلَيۡهِمۡ رَبُّهُم بِذَنۢبِهِمۡ فَسَوَّىٰهَا","Namun mereka mendustakannya dan menyembelihnya, karena itu Tuhan membinasakan mereka karena dosanya, lalu diratakan-Nya (dengan tanah)"],["وَلَا يَخَافُ عُقۡبَٰهَا","Dan Dia tidak takut terhadap akibatnya"]]],[92,"Al-Layl","الليل","Malam",6059,[["وَٱلَّيۡلِ إِذَا يَغۡشَىٰ","Demi malam apabila menutupi (cahaya siang)"],["وَٱلنَّهَارِ إِذَا تَجَلَّىٰ","demi siang bila terang benderang"],["وَمَا خَلَقَ ٱلذَّكَرَ وَٱلۡأُنثَىٰٓ","demi penciptaan laki-laki dan perempuan"],["إِنَّ سَعۡيَكُمۡ لَشَتَّىٰ","sungguh, usahamu memang beraneka macam"],["فَأَمَّا مَنۡ أَعۡطَىٰ وَٱتَّقَىٰ","Maka barangsiapa memberikan (hartanya di jalan Allah) dan bertakwa"],["وَصَدَّقَ بِٱلۡحُسۡنَىٰ","dan membenarkan (adanya pahala) yang terbaik (surga)"],["فَسَنُيَسِّرُهُۥ لِلۡيُسۡرَىٰ","maka akan Kami mudahkan baginya jalan menuju kemudahan (kebahagiaan)"],["وَأَمَّا مَنۢ بَخِلَ وَٱسۡتَغۡنَىٰ","Dan adapun orang yang kikir dan merasa dirinya cukup (tidak perlu pertolongan Allah)"],["وَكَذَّبَ بِٱلۡحُسۡنَىٰ","serta mendustakan (pahala) yang terbaik"],["فَسَنُيَسِّرُهُۥ لِلۡعُسۡرَىٰ","maka akan Kami mudahkan baginya jalan menuju kesukaran (kesengsaraan)"],["وَمَا يُغۡنِي عَنۡهُ مَالُهُۥٓ إِذَا تَرَدَّىٰٓ","Dan hartanya tidak bermanfaat baginya apabila dia telah binasa"],["إِنَّ عَلَيۡنَا لَلۡهُدَىٰ","Sesungguhnya Kami lah yang memberi petunjuk"],["وَإِنَّ لَنَا لَلۡأٓخِرَةَ وَٱلۡأُولَىٰ","dan sesungguhnya milik Kami lah akhirat dan dunia"],["فَأَنذَرۡتُكُمۡ نَارٗا تَلَظَّىٰ","Maka aku memperingatkan kamu dengan neraka yang menyala-nyala"],["لَا يَصۡلَىٰهَآ إِلَّا ٱلۡأَشۡقَى","yang hanya dimasuki oleh orang yang paling celaka"],["ٱلَّذِي كَذَّبَ وَتَوَلَّىٰ","yang mendustakan (kebenaran) dan berpaling (dari iman)"],["وَسَيُجَنَّبُهَا ٱلۡأَتۡقَى","Dan akan dijauhkan darinya (neraka) orang yang paling bertakwa"],["ٱلَّذِي يُؤۡتِي مَالَهُۥ يَتَزَكَّىٰ","yang menginfakkan hartanya (di jalan Allah) untuk membersihkan (dirinya)"],["وَمَا لِأَحَدٍ عِندَهُۥ مِن نِّعۡمَةٖ تُجۡزَىٰٓ","dan tidak ada seorang pun memberikan suatu nikmat padanya yang harus dibalasnya"],["إِلَّا ٱبۡتِغَآءَ وَجۡهِ رَبِّهِ ٱلۡأَعۡلَىٰ","tetapi (dia memberikan itu semata-mata) karena mencari keridaan Tuhannya Yang Mahatinggi"],["وَلَسَوۡفَ يَرۡضَىٰ","Dan niscaya kelak dia akan mendapat kesenangan (yang sempurna)"]]],[93,"Ad-Duhaa","الضحى","Waktu Dhuha",6080,[["وَٱلضُّحَىٰ","Demi waktu duha (ketika matahari naik sepenggalan)"],["وَٱلَّيۡلِ إِذَا سَجَىٰ","dan demi malam apabila telah sunyi"],["مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ","Tuhanmu tidak meninggalkan engkau (Muhammad) dan tidak (pula) membencimu"],["وَلَلۡأٓخِرَةُ خَيۡرٞ لَّكَ مِنَ ٱلۡأُولَىٰ","dan sungguh, yang kemudian itu lebih baik bagimu daripada yang permulaan"],["وَلَسَوۡفَ يُعۡطِيكَ رَبُّكَ فَتَرۡضَىٰٓ","Dan sungguh, kelak Tuhanmu pasti memberikan karunia-Nya kepadamu, sehingga engkau menjadi puas"],["أَلَمۡ يَجِدۡكَ يَتِيمٗا فَـَٔاوَىٰ","Bukankah Dia mendapatimu sebagai seorang yatim, lalu Dia melindungi(mu)"],["وَوَجَدَكَ ضَآلّٗا فَهَدَىٰ","(Dan Dia mendapatimu sebagai seorang yang bingung,912) lalu Dia memberikan petunjuk"],["وَوَجَدَكَ عَآئِلٗا فَأَغۡنَىٰ","Dan Dia mendapatimu sebagai seorang yang kekurangan, lalu Dia memberikan kecukupan"],["فَأَمَّا ٱلۡيَتِيمَ فَلَا تَقۡهَرۡ","Maka terhadap anak yatim janganlah engkau berlaku sewenang-wenang"],["وَأَمَّا ٱلسَّآئِلَ فَلَا تَنۡهَرۡ","Dan terhadap orang yang meminta-minta, janganlah engkau menghardik(nya)"],["وَأَمَّا بِنِعۡمَةِ رَبِّكَ فَحَدِّثۡ","Dan terhadap nikmat Tuhanmu, hendaklah engkau nyatakan (dengan bersyukur)"]]],[94,"Ash-Sharh","الشرح","Melapangkan",6091,[["أَلَمۡ نَشۡرَحۡ لَكَ صَدۡرَكَ","Bukankah kami telah melapangkan dadamu (Muhammad)"],["وَوَضَعۡنَا عَنكَ وِزۡرَكَ","dan kami pun telah menurunkan beban darimu"],["ٱلَّذِيٓ أَنقَضَ ظَهۡرَكَ","yang memberatkan punggungmu"],["وَرَفَعۡنَا لَكَ ذِكۡرَكَ","dan kami tinggikan sebutan (nama)mu914) bagimu"],["فَإِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرًا","Maka sesungguhnya bersama kesulitan ada kemudahan"],["إِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرٗا","sesungguhnya bersama kesulitan ada kemudahan"],["فَإِذَا فَرَغۡتَ فَٱنصَبۡ","Maka apabila engkau telah selesai (dari suatu urusan), tetaplah bekerja keras (untuk urusan yang lain)"],["وَإِلَىٰ رَبِّكَ فَٱرۡغَب","dan hanya kepada Tuhanmulah engkau berharap"]]],[95,"At-Tin","التين","Buah Tin",6099,[["وَٱلتِّينِ وَٱلزَّيۡتُونِ","Demi (buah) Tin dan (buah) Zaitun"],["وَطُورِ سِينِينَ","demi gunung Sinai"],["وَهَٰذَا ٱلۡبَلَدِ ٱلۡأَمِينِ","dan demi negeri (Mekkah) yang aman ini"],["لَقَدۡ خَلَقۡنَا ٱلۡإِنسَٰنَ فِيٓ أَحۡسَنِ تَقۡوِيمٖ","Sungguh, Kami telah menciptakan manusia dalam bentuk yang sebaik-baiknya"],["ثُمَّ رَدَدۡنَٰهُ أَسۡفَلَ سَٰفِلِينَ","kemudian Kami kembalikan dia ke tempat yang serendah-rendahnya"],["إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ فَلَهُمۡ أَجۡرٌ غَيۡرُ مَمۡنُونٖ","kecuali orang-orang yang beriman dan mengerjakan kebajikan; maka mereka akan mendapat pahala yang tidak ada putus-putusnya"],["فَمَا يُكَذِّبُكَ بَعۡدُ بِٱلدِّينِ","Maka apa yang menyebabkan (mereka) mendustakanmu (tentang) hari pembalasan setelah (adanya keterangan-keterangan) itu"],["أَلَيۡسَ ٱللَّهُ بِأَحۡكَمِ ٱلۡحَٰكِمِينَ","Bukankah Allah Hakim yang paling adil"]]],[96,"Al-'Alaq","العلق","Segumpal Darah",6107,[["ٱقۡرَأۡ بِٱسۡمِ رَبِّكَ ٱلَّذِي خَلَقَ","Bacalah dengan (menyebut) nama Tuhanmu yang menciptakan"],["خَلَقَ ٱلۡإِنسَٰنَ مِنۡ عَلَقٍ","Dia telah menciptakan manusia dari segumpal darah"],["ٱقۡرَأۡ وَرَبُّكَ ٱلۡأَكۡرَمُ","Bacalah, dan Tuhanmulah Yang Mahamulia"],["ٱلَّذِي عَلَّمَ بِٱلۡقَلَمِ","Yang mengajar (manusia) dengan pena"],["عَلَّمَ ٱلۡإِنسَٰنَ مَا لَمۡ يَعۡلَمۡ","Dia mengajarkan manusia apa yang tidak diketahuinya"],["كَلَّآ إِنَّ ٱلۡإِنسَٰنَ لَيَطۡغَىٰٓ","Sekali-sekali tidak! Sungguh, manusia itu benar-benar melampaui batas"],["أَن رَّءَاهُ ٱسۡتَغۡنَىٰٓ","apabila melihat dirinya serba cukup"],["إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجۡعَىٰٓ","Sungguh, hanya kepada Tuhanmulah tempat kembali(mu)"],["أَرَءَيۡتَ ٱلَّذِي يَنۡهَىٰ","Bagaimana pendapatmu tentang orang yang melarang"],["عَبۡدًا إِذَا صَلَّىٰٓ","seorang hamba ketika dia melaksanakan salat"],["أَرَءَيۡتَ إِن كَانَ عَلَى ٱلۡهُدَىٰٓ","bagaimana pendapatmu jika dia (yang dilarang salat itu) berada di atas kebenaran (petunjuk)"],["أَوۡ أَمَرَ بِٱلتَّقۡوَىٰٓ","atau dia menyuruh bertakwa (kepada Allah)"],["أَرَءَيۡتَ إِن كَذَّبَ وَتَوَلَّىٰٓ","Bagaimana pendapatmu jika dia (yang melarang) itu mendustakan dan berpaling"],["أَلَمۡ يَعۡلَم بِأَنَّ ٱللَّهَ يَرَىٰ","Tidakkah dia mengetahui bahwa sesungguhnya Allah melihat (segala perbuatannya)"],["كَلَّا لَئِن لَّمۡ يَنتَهِ لَنَسۡفَعَۢا بِٱلنَّاصِيَةِ","Sekali-kali tidak! Sungguh, jika dia tidak berhenti (berbuat demikian) niscaya Kami tarik ubun-ubunnya (ke dalam neraka)"],["نَاصِيَةٖ كَٰذِبَةٍ خَاطِئَةٖ","(yaitu) ubun-ubun orang yang mendustakan dan durhaka"],["فَلۡيَدۡعُ نَادِيَهُۥ","Maka biarlah dia memanggil golongannya (untuk menolongnya)"],["سَنَدۡعُ ٱلزَّبَانِيَةَ","kelak Kami akan memanggil Malaikat Zabaniyah (penyiksa orang-orang yang berdosa)"],["كَلَّا لَا تُطِعۡهُ وَٱسۡجُدۡۤ وَٱقۡتَرِب۩","sekali-kali tidak! Janganlah kamu patuh kepadanya; dan sujudlah serta dekatkanlah (dirimu kepada Allah)"]]],[97,"Al-Qadr","القدر","Kemuliaan",6126,[["إِنَّآ أَنزَلۡنَٰهُ فِي لَيۡلَةِ ٱلۡقَدۡرِ","Sesungguhnya Kami telah menurunkannya (Alquran) pada malam qadar"],["وَمَآ أَدۡرَىٰكَ مَا لَيۡلَةُ ٱلۡقَدۡرِ","Dan tahukah kamu apakah malam kemuliaan itu"],["لَيۡلَةُ ٱلۡقَدۡرِ خَيۡرٞ مِّنۡ أَلۡفِ شَهۡرٖ","Malam kemuliaan itu lebih baik daripada seribu bulan"],["تَنَزَّلُ ٱلۡمَلَـٰٓئِكَةُ وَٱلرُّوحُ فِيهَا بِإِذۡنِ رَبِّهِم مِّن كُلِّ أَمۡرٖ","Pada malam itu turun para malaikat dan Ruh (Jibril) dengan izin Tuhannya untuk mengatur semua urusan"],["سَلَٰمٌ هِيَ حَتَّىٰ مَطۡلَعِ ٱلۡفَجۡرِ","Sejahteralah (malam itu) sampai terbit fajar"]]],[98,"Al-Bayyinah","البينة","Pembuktian",6131,[["لَمۡ يَكُنِ ٱلَّذِينَ كَفَرُواْ مِنۡ أَهۡلِ ٱلۡكِتَٰبِ وَٱلۡمُشۡرِكِينَ مُنفَكِّينَ حَتَّىٰ تَأۡتِيَهُمُ ٱلۡبَيِّنَةُ","Orang-orang yang kafir dari golongan Ahli Kitab dan orang-orang musyrik tidak akan meninggalkan (agama mereka) sampai datang kepada mereka bukti yang nyata"],["رَسُولٞ مِّنَ ٱللَّهِ يَتۡلُواْ صُحُفٗا مُّطَهَّرَةٗ","(yaitu) seorang Rasul dari Allah (Muhammad) yang membacakan lembaran-lembaran yang suci (Alquran)"],["فِيهَا كُتُبٞ قَيِّمَةٞ","di dalamnya terdapat (isi) kitab-kitab yang lurus (benar)"],["وَمَا تَفَرَّقَ ٱلَّذِينَ أُوتُواْ ٱلۡكِتَٰبَ إِلَّا مِنۢ بَعۡدِ مَا جَآءَتۡهُمُ ٱلۡبَيِّنَةُ","Dan tidaklah terpecah belah orang-orang Ahli Kitab melainkan setelah datang kepada mereka bukti yang nyata"],["وَمَآ أُمِرُوٓاْ إِلَّا لِيَعۡبُدُواْ ٱللَّهَ مُخۡلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُواْ ٱلصَّلَوٰةَ وَيُؤۡتُواْ ٱلزَّكَوٰةَۚ وَذَٰلِكَ دِينُ ٱلۡقَيِّمَةِ","Padahal mereka hanya diperintah menyembah Allah dengan ikhlas menaati-Nya semata-mata karena (menjalankan) agama, dan juga agar melaksanakan salat dan menunaikan zakat; dan yang demikian itulah agama yang lurus (benar)"],["إِنَّ ٱلَّذِينَ كَفَرُواْ مِنۡ أَهۡلِ ٱلۡكِتَٰبِ وَٱلۡمُشۡرِكِينَ فِي نَارِ جَهَنَّمَ خَٰلِدِينَ فِيهَآۚ أُوْلَـٰٓئِكَ هُمۡ شَرُّ ٱلۡبَرِيَّةِ","Sungguh, orang-orang yang kafir dari golongan Ahli Kitab dan orang-orang musyrik (akan masuk) ke neraka Jahanam; mereka kekal di dalamnya selama-lamanya. Mereka itu adalah sejahat-jahat makhluk"],["إِنَّ ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ أُوْلَـٰٓئِكَ هُمۡ خَيۡرُ ٱلۡبَرِيَّةِ","Sungguh, orang-orang yang beriman dan mengerjakan kebajikan, mereka itulah sebaik-baik makhluk"],["جَزَآؤُهُمۡ عِندَ رَبِّهِمۡ جَنَّـٰتُ عَدۡنٖ تَجۡرِي مِن تَحۡتِهَا ٱلۡأَنۡهَٰرُ خَٰلِدِينَ فِيهَآ أَبَدٗاۖ رَّضِيَ ٱللَّهُ عَنۡهُمۡ وَرَضُواْ عَنۡهُۚ ذَٰلِكَ لِمَنۡ خَشِيَ رَبَّهُۥ","Balasan mereka di sisi Tuhan mereka ialah surga 'Ādn yang mengalir di bawahnya sungai-sungai; mereka kekal di dalamnya selama-lamanya. Allah rida terhadap mereka dan mereka pun rida kepada-Nya. Yang demikian itu adalah (balasan) bagi orang yang takut kepada Tuhannya"]]],[99,"Az-Zalzalah","الزلزلة","Kegoncangan",6139,[["إِذَا زُلۡزِلَتِ ٱلۡأَرۡضُ زِلۡزَالَهَا","Apabila bumi diguncangkan dengan guncangan yang dahsyat"],["وَأَخۡرَجَتِ ٱلۡأَرۡضُ أَثۡقَالَهَا","dan bumi telah mengeluarkan beban-beban berat (yang dikandung)nya"],["وَقَالَ ٱلۡإِنسَٰنُ مَا لَهَا","dan manusia bertanya, \"Apa yang terjadi pada bumi ini"],["يَوۡمَئِذٖ تُحَدِّثُ أَخۡبَارَهَا","Pada hari itu bumi menyampaikan beritanya"],["بِأَنَّ رَبَّكَ أَوۡحَىٰ لَهَا","karena sesungguhnya Tuhanmu telah memerintahkan (yang sedemikian itu) padanya"],["يَوۡمَئِذٖ يَصۡدُرُ ٱلنَّاسُ أَشۡتَاتٗا لِّيُرَوۡاْ أَعۡمَٰلَهُمۡ","(Pada hari itu manusia keluar dari kuburnya dalam keadaan berkelompok-kelompok,922) untuk diperlihatkan kepada mereka (balasan) semua amal perbuatannya"],["فَمَن يَعۡمَلۡ مِثۡقَالَ ذَرَّةٍ خَيۡرٗا يَرَهُۥ","Maka barangsiapa mengerjakan kebaikan seberat zarah, niscaya dia akan melihat (balasan)nya"],["وَمَن يَعۡمَلۡ مِثۡقَالَ ذَرَّةٖ شَرّٗا يَرَهُۥ","Dan barangsiapa mengerjakan kejahatan seberat zarah, niscaya dia akan melihat (balasan)nya"]]],[100,"Al-'Adiyat","العاديات","Berlari Kencang",6147,[["وَٱلۡعَٰدِيَٰتِ ضَبۡحٗا","Demi kuda perang yang berlari kencang terengah-engah"],["فَٱلۡمُورِيَٰتِ قَدۡحٗا","dan kuda yang memercikkan bunga api (dengan pukulan kuku kakinya)"],["فَٱلۡمُغِيرَٰتِ صُبۡحٗا","dan kuda yang menyerang (dengan tiba-tiba) pada waktu pagi"],["فَأَثَرۡنَ بِهِۦ نَقۡعٗا","sehingga menerbangkan debu"],["فَوَسَطۡنَ بِهِۦ جَمۡعًا","lalu menyerbu ke tengah-tengah kumpulan musuh"],["إِنَّ ٱلۡإِنسَٰنَ لِرَبِّهِۦ لَكَنُودٞ","sungguh, manusia itu sangat ingkar, (tidak bersyukur) kepada Tuhannya"],["وَإِنَّهُۥ عَلَىٰ ذَٰلِكَ لَشَهِيدٞ","dan sesungguhnya dia (manusia) menyaksikan (mengakui) keingkarannya"],["وَإِنَّهُۥ لِحُبِّ ٱلۡخَيۡرِ لَشَدِيدٌ","dan sesungguhnya cintanya kepada harta benar-benar berlebihan"],["۞أَفَلَا يَعۡلَمُ إِذَا بُعۡثِرَ مَا فِي ٱلۡقُبُورِ","Maka tidakkah dia mengetahui apabila apa yang di dalam kubur dikeluarkan"],["وَحُصِّلَ مَا فِي ٱلصُّدُورِ","dan apa yang tersimpan di dalam dada dikeluarkan"],["إِنَّ رَبَّهُم بِهِمۡ يَوۡمَئِذٖ لَّخَبِيرُۢ","sungguh, Tuhan mereka pada hari itu Mahateliti terhadap keadaan mereka"]]],[101,"Al-Qari'ah","القارعة","Hari Kiamat",6158,[["ٱلۡقَارِعَةُ","Hari Kiamat"],["مَا ٱلۡقَارِعَةُ","Apakah hari Kiamat itu"],["وَمَآ أَدۡرَىٰكَ مَا ٱلۡقَارِعَةُ","Dan tahukah kamu apakah hari Kiamat itu"],["يَوۡمَ يَكُونُ ٱلنَّاسُ كَٱلۡفَرَاشِ ٱلۡمَبۡثُوثِ","Pada hari itu manusia seperti laron yang beterbangan"],["وَتَكُونُ ٱلۡجِبَالُ كَٱلۡعِهۡنِ ٱلۡمَنفُوشِ","dan gunung-gunung seperti bulu yang dihambur-hamburkan"],["فَأَمَّا مَن ثَقُلَتۡ مَوَٰزِينُهُۥ","Maka adapun orang yang berat timbangan (kebaikan)nya"],["فَهُوَ فِي عِيشَةٖ رَّاضِيَةٖ","maka dia berada dalam kehidupan yang memuaskan (senang)"],["وَأَمَّا مَنۡ خَفَّتۡ مَوَٰزِينُهُۥ","Dan adapun orang yang ringan timbangan (kebaikan)nya"],["فَأُمُّهُۥ هَاوِيَةٞ","maka tempat kembalinya adalah neraka Hāwiyah"],["وَمَآ أَدۡرَىٰكَ مَا هِيَهۡ","Dan tahukah kamu apakah neraka Hāwiyah itu"],["نَارٌ حَامِيَةُۢ","(Yaitu) api yang sangat panas"]]],[102,"At-Takathur","التكاثر","Bermegah-megahan",6169,[["أَلۡهَىٰكُمُ ٱلتَّكَاثُرُ","Bermegah-megahan telah melalaikan kamu"],["حَتَّىٰ زُرۡتُمُ ٱلۡمَقَابِرَ","sampai kamu masuk ke dalam kubur"],["كَلَّا سَوۡفَ تَعۡلَمُونَ","Sekali-kali tidak! Kelak kamu akan mengetahui (akibat perbuatanmu itu)"],["ثُمَّ كَلَّا سَوۡفَ تَعۡلَمُونَ","kemudian sekali-kali tidak! Kelak kamu akan mengetahui"],["كَلَّا لَوۡ تَعۡلَمُونَ عِلۡمَ ٱلۡيَقِينِ","Sekali-kali tidak! Sekiranya kamu mengetahui dengan pasti"],["لَتَرَوُنَّ ٱلۡجَحِيمَ","niscaya kamu benar-benar akan melihat neraka Jahim"],["ثُمَّ لَتَرَوُنَّهَا عَيۡنَ ٱلۡيَقِينِ","kemudian kamu benar-benar akan melihatnya dengan mata kepala sendiri"],["ثُمَّ لَتُسۡـَٔلُنَّ يَوۡمَئِذٍ عَنِ ٱلنَّعِيمِ","kemudian kamu benar-benar akan ditanya pada hari itu tentang kenikmatan (yang megah di dunia itu)"]]],[103,"Al-'Asr","العصر","Waktu Sore",6177,[["وَٱلۡعَصۡرِ","Demi masa"],["إِنَّ ٱلۡإِنسَٰنَ لَفِي خُسۡرٍ","Sungguh, manusia berada dalam kerugian"],["إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ وَتَوَاصَوۡاْ بِٱلۡحَقِّ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ","kecuali orang-orang yang beriman dan mengerjakan kebajikan serta saling menasihati untuk kebenaran dan saling menasihati untuk kesabaran"]]],[104,"Al-Humazah","الهمزة","Pengumpat",6180,[["وَيۡلٞ لِّكُلِّ هُمَزَةٖ لُّمَزَةٍ","Celakalah bagi setiap pengumpat dan pencela"],["ٱلَّذِي جَمَعَ مَالٗا وَعَدَّدَهُۥ","yang mengumpulkan harta dan menghitung-hitungnya"],["يَحۡسَبُ أَنَّ مَالَهُۥٓ أَخۡلَدَهُۥ","dia (manusia) mengira bahwa hartanya itu dapat mengekalkannya"],["كَلَّاۖ لَيُنۢبَذَنَّ فِي ٱلۡحُطَمَةِ","Sekali-kali tidak! Pasti dia akan dilemparkan ke dalam (neraka) Ḥuṭamah"],["وَمَآ أَدۡرَىٰكَ مَا ٱلۡحُطَمَةُ","Dan tahukah kamu apakah (neraka) Ḥuṭamah itu"],["نَارُ ٱللَّهِ ٱلۡمُوقَدَةُ","(Yaitu) api (azab) Allah yang dinyalakan"],["ٱلَّتِي تَطَّلِعُ عَلَى ٱلۡأَفۡـِٔدَةِ","yang (membakar) sampai ke hati"],["إِنَّهَا عَلَيۡهِم مُّؤۡصَدَةٞ","Sungguh, api itu ditutup rapat atas (diri) mereka"],["فِي عَمَدٖ مُّمَدَّدَةِۭ","(sedang mereka itu) diikat pada tiang-tiang yang panjang"]]],[105,"Al-Fil","الفيل","Gajah",6189,[["أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِأَصۡحَٰبِ ٱلۡفِيلِ","Tidakkah engkau (Muhammad) perhatikan bagaimana Tuhanmu telah bertindak terhadap pasukan bergajah"],["أَلَمۡ يَجۡعَلۡ كَيۡدَهُمۡ فِي تَضۡلِيلٖ","Bukankah Dia telah menjadikan tipu daya mereka itu sia-sia"],["وَأَرۡسَلَ عَلَيۡهِمۡ طَيۡرًا أَبَابِيلَ","dan Dia mengirimkan kepada mereka burung yang berbondong-bondong"],["تَرۡمِيهِم بِحِجَارَةٖ مِّن سِجِّيلٖ","yang melempari mereka dengan batu dari tanah liat yang dibakar"],["فَجَعَلَهُمۡ كَعَصۡفٖ مَّأۡكُولِۭ","sehingga mereka dijadikan-Nya seperti daun-daun yang dimakan (ulat)"]]],[106,"Quraysh","قريش","Suku Quraisy",6194,[["لِإِيلَٰفِ قُرَيۡشٍ","Karena kebiasaan orang-orang Quraisy"],["إِۦلَٰفِهِمۡ رِحۡلَةَ ٱلشِّتَآءِ وَٱلصَّيۡفِ","(yaitu) kebiasaan mereka bepergian pada musim dingin dan musim panas"],["فَلۡيَعۡبُدُواْ رَبَّ هَٰذَا ٱلۡبَيۡتِ","Maka hendaklah mereka menyembah Tuhan (pemilik) rumah ini (Ka'bah)"],["ٱلَّذِيٓ أَطۡعَمَهُم مِّن جُوعٖ وَءَامَنَهُم مِّنۡ خَوۡفِۭ","yang telah memberi makanan kepada mereka untuk menghilangkan lapar dan mengamankan mereka dari rasa ketakutan"]]],[107,"Al-Ma'un","الماعون","Barang yang Berguna",6198,[["أَرَءَيۡتَ ٱلَّذِي يُكَذِّبُ بِٱلدِّينِ","Tahukah kamu (orang) yang mendustakan agama"],["فَذَٰلِكَ ٱلَّذِي يَدُعُّ ٱلۡيَتِيمَ","Maka itulah orang yang menghardik anak yatim"],["وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلۡمِسۡكِينِ","dan tidak mengajak memberi makan orang miskin"],["فَوَيۡلٞ لِّلۡمُصَلِّينَ","Maka celakalah orang yang salat"],["ٱلَّذِينَ هُمۡ عَن صَلَاتِهِمۡ سَاهُونَ","(yaitu) orang-orang yang lalai terhadap salatnya"],["ٱلَّذِينَ هُمۡ يُرَآءُونَ","yang berbuat riya"],["وَيَمۡنَعُونَ ٱلۡمَاعُونَ","dan enggan (memberikan) bantuan"]]],[108,"Al-Kawthar","الكوثر","Nikmat Berlimpah",6205,[["إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ","Sungguh, Kami telah memberimu (Muhammad) nikmat yang banyak"],["فَصَلِّ لِرَبِّكَ وَٱنۡحَرۡ","Maka laksanakanlah salat karena Tuhanmu, dan berkurbanlah (sebagai ibadah dan mendekatkan diri kepada Allah)"],["إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ","Sungguh, orang-orang yang membencimu dialah yang terputus (dari rahmat Allah)"]]],[109,"Al-Kafirun","الكافرون","Orang-orang Kafir",6208,[["قُلۡ يَـٰٓأَيُّهَا ٱلۡكَٰفِرُونَ","Katakanlah (Muhammad), \"Wahai orang-orang kafir"],["لَآ أَعۡبُدُ مَا تَعۡبُدُونَ","aku tidak akan menyembah apa yang kamu sembah"],["وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ","dan kamu bukan penyembah apa yang aku sembah"],["وَلَآ أَنَا۠ عَابِدٞ مَّا عَبَدتُّمۡ","dan aku tidak pernah menjadi penyembah apa yang kamu sembah"],["وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ","dan kamu tidak pernah (pula) menjadi penyembah apa yang aku sembah"],["لَكُمۡ دِينُكُمۡ وَلِيَ دِينِ","Untukmu agamamu, dan untukku agamaku"]]],[110,"An-Nasr","النصر","Pertolongan",6214,[["إِذَا جَآءَ نَصۡرُ ٱللَّهِ وَٱلۡفَتۡحُ","Apabila telah datang pertolongan Allah dan kemenangan"],["وَرَأَيۡتَ ٱلنَّاسَ يَدۡخُلُونَ فِي دِينِ ٱللَّهِ أَفۡوَاجٗا","dan engkau melihat manusia berbondong-bondong masuk agama Allah"],["فَسَبِّحۡ بِحَمۡدِ رَبِّكَ وَٱسۡتَغۡفِرۡهُۚ إِنَّهُۥ كَانَ تَوَّابَۢا","maka bertasbihlah dengan memuji Tuhanmu dan mohonlah ampunan kepada-Nya. Sungguh, Dia Maha Penerima tobat"]]],[111,"Al-Masad","المسد","Gejolak Api (Sabut)",6217,[["تَبَّتۡ يَدَآ أَبِي لَهَبٖ وَتَبَّ","Binasalah kedua tangan Abu Lahab dan benar-benar binasa dia"],["مَآ أَغۡنَىٰ عَنۡهُ مَالُهُۥ وَمَا كَسَبَ","Tidaklah berguna baginya hartanya dan apa yang dia usahakan"],["سَيَصۡلَىٰ نَارٗا ذَاتَ لَهَبٖ","Kelak dia akan masuk ke dalam api yang bergejolak (neraka)"],["وَٱمۡرَأَتُهُۥ حَمَّالَةَ ٱلۡحَطَبِ","Dan (begitu pula) istrinya, pembawa kayu bakar (penyebar fitnah)"],["فِي جِيدِهَا حَبۡلٞ مِّن مَّسَدِۭ","Di lehernya ada tali dari sabut yang dipintal"]]],[112,"Al-Ikhlas","الإخلاص","Ikhlash",6222,[["قُلۡ هُوَ ٱللَّهُ أَحَدٌ","Katakanlah (Muhammad), \"Dialah Allah, Yang Maha Esa"],["ٱللَّهُ ٱلصَّمَدُ","Allah tempat meminta segala sesuatu"],["لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ","(Allah) tidak beranak dan tidak pula diperanakkan"],["وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ","Dan tidak ada sesuatu yang setara dengan Dia"]]],[113,"Al-Falaq","الفلق","Waktu Shubuh",6226,[["قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ","Katakanlah, \"Aku berlindung kepada Tuhan yang menguasai subuh (fajar)"],["مِن شَرِّ مَا خَلَقَ","dari kejahatan (makhluk yang) Dia ciptakan"],["وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","dan dari kejahatan malam apabila telah gelap gulita"],["وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلۡعُقَدِ","dan dari kejahatan (perempuan-perempuan) penyihir yang meniup pada buhul-buhul (talinya)"],["وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ","dan dari kejahatan orang yang dengki apabila dia dengki"]]],[114,"An-Nas","الناس","Umat Manusia",6231,[["قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ","Katakanlah, \"Aku berlindung kepada Tuhannya manusia"],["مَلِكِ ٱلنَّاسِ","Raja manusia"],["إِلَٰهِ ٱلنَّاسِ","sembahan manusia"],["مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ","dari kejahatan (bisikan) setan yang bersembunyi"],["ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ","yang membisikkan (kejahatan) ke dalam dada manusia"],["مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ","dari (golongan) jin dan manusia"]]]];
+
+/* ====================== JENIS SOAL ====================== */
+const MODES = [
+  {id:'sambung', ic:'🔗', name:'Sambung Ayat',    desc:'Apa ayat selanjutnya?',          bg:'#2d70ae'},
+  {id:'sebelum', ic:'⏪', name:'Ayat Sebelumnya', desc:'Ayat apa sebelum ini?',          bg:'#d5546d'},
+  {id:'tebak',   ic:'🔍', name:'Tebak Surat',     desc:'Ayat ini dari surat apa?',       bg:'#2e9ca0'},
+  {id:'lengkapi',ic:'✏️', name:'Lengkapi Ayat',   desc:'Isi kata yang hilang',           bg:'#e19a1a'},
+  {id:'urutkan', ic:'🔢', name:'Urutkan Ayat',    desc:'Susun ayat sesuai urutan',       bg:'#00a873'},
+  {id:'susun',   ic:'🧩', name:'Susun Kata',      desc:'Rangkai kata jadi ayat',         bg:'#8854c0'},
+  {id:'dengar',  ic:'🎧', name:'Dengar & Tebak',  desc:'Dengarkan, lalu tebak suratnya', bg:'#c0399a'},
+  {id:'campur',  ic:'⚡', name:'Campur Seru',      desc:'Semua jenis soal!',              bg:'#e8642c'}
+];
+const ALL6 = ['sambung','sebelum','tebak','lengkapi','urutkan','susun'];
+
+/* ====================== LEVEL PETUALANGAN ======================
+   Semua level mengambil soal acak dari seluruh Juz 30 (An-Naba' – An-Nas).
+   Makin tinggi level: jenis soal makin beragam, waktu makin singkat, bantuan makin sedikit, ada nyawa, dan
+   kesempatan menjawab hanya sekali. Lulus = minimal 2 bintang (≥60%).
+   tries: kesempatan menjawab per soal • hearts: nyawa (0 = tanpa nyawa)
+   hard: pilihan jawaban dibuat lebih mirip (surat yang berdekatan)        */
+const LEVELS = [
+  {ic:'🌱', name:'Benih',        c:'#4caf50', kinds:['tebak'],             from:78,  to:114, total:5,  time:0,  helps:2, hearts:0, tries:2},
+  {ic:'🌿', name:'Tunas',        c:'#26a69a', kinds:['sambung'],           from:78,  to:114, total:6,  time:0,  helps:2, hearts:0, tries:2},
+  {ic:'🌼', name:'Bunga',        c:'#efa929', kinds:['tebak','sambung'],   from:78,  to:114, total:8,  time:60, helps:2, hearts:0, tries:2},
+  {ic:'🍎', name:'Buah',         c:'#d5546d', kinds:['lengkapi','sambung'],from:78,  to:114, total:8,  time:60, helps:2, hearts:0, tries:2},
+  {ic:'🧩', name:'Teka-Teki',    c:'#8854c0', kinds:['urutkan','susun'],   from:78,  to:114, total:8,  time:60, helps:1, hearts:0, tries:2},
+  {ic:'⏪', name:'Maju Mundur',  c:'#2d70ae', kinds:['sebelum','sambung','lengkapi'], from:78,  to:114, total:10, time:45, helps:1, hearts:3, tries:2},
+  {ic:'🎧', name:'Telinga Emas', c:'#c0399a', kinds:['dengar','lengkapi','urutkan'],  from:78,  to:114, total:10, time:45, helps:1, hearts:3, tries:1},
+  {ic:'🏔️', name:'Puncak Gunung',c:'#00a873', kinds:ALL6,                  from:78,  to:114, total:12, time:30, helps:1, hearts:3, tries:1, hard:true},
+  {ic:'🚀', name:'Roket Hafalan',c:'#e8642c', kinds:ALL6,                  from:78,  to:114, total:12, time:25, helps:0, hearts:3, tries:1, hard:true},
+  {ic:'👑', name:'Raja Juz 30',  c:'#ffb300', kinds:ALL6.concat('dengar'), from:78,  to:114, total:15, time:20, helps:0, hearts:3, tries:1, hard:true}
+];
+const PASS_STARS = 2;
+const PRAISE = ['MasyaAllah, benar!','Hebat sekali!','Pintar!','Barakallah!','Keren, terus semangat!','Alhamdulillah, tepat!'];
+
+/* ====================== STATE ====================== */
+const state = {name:'',kelas:'',mode:'sambung',total:10,time:60,idx:0,score:0,correct:0,streak:0,best:0,qs:[],
+  selected:new Set(range(105,114)),lbMode:'semua',lbFrom:'s-home',locked:false,level:0,cfg:null,progress:{}};
+function range(a,b){const r=[];for(let i=a;i<=b;i++)r.push(i);return r}
+function rand(n){return Math.floor(Math.random()*n)}
+function pick(a){return a[rand(a.length)]}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+const SURAH={};JUZ30.forEach(s=>SURAH[s[0]]={no:s[0],latin:s[1],ar:s[2],arti:s[3],g:s[4],ayat:s[5]});
+function words(t){return t.split(/\s+/).filter(Boolean)}
+
+/* ====================== SUARA ====================== */
+let AC=null;
+function tone(freqs,dur=.12,type='sine',vol=.16){
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;
+    freqs.forEach(f=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);
+      g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur);t+=dur*.9});}catch(e){}
+}
+const sfx={ok:()=>tone([523,659,784,1047],.1,'triangle'),no:()=>tone([300,200],.18,'square',.06),tap:()=>tone([700],.04,'triangle',.06),
+  win:()=>tone([523,659,784,1047,1319],.13,'triangle'),lose:()=>tone([392,330,262],.2,'triangle',.12)};
+let audioEl=null;
+function playAyah(surahNo,ayahNo,btn){
+  const n=SURAH[surahNo].g+ayahNo-1;if(audioEl)audioEl.pause();
+  audioEl=new Audio('https://cdn.islamic.network/quran/audio/128/ar.alafasy/'+n+'.mp3');
+  if(btn){btn.dataset.t=btn.dataset.t||btn.textContent;btn.textContent='🔊 Memutar...'}
+  audioEl.onended=()=>{if(btn)btn.textContent=btn.dataset.t};
+  audioEl.play().catch(()=>{toast('Suara belum bisa diputar. Cek internet ya');if(btn)btn.textContent=btn.dataset.t});
+}
+
+/* ====================== KONFETI ====================== */
+const cv=$('confetti'),cx=cv.getContext('2d');let parts=[],anim=null;
+function resize(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',resize);resize();
+function confetti(n=80){const cols=['#ffc800','#00c985','#2d70ae','#d5546d','#efa929','#ffffff'];
+  for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*160,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,r:Math.random()*7+4,c:pick(cols),a:Math.random()*6,va:(Math.random()-.5)*.3,life:110});
+  if(!anim)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.a+=p.va;p.life--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});
+  parts=parts.filter(p=>p.life>0&&p.y<cv.height+20);if(parts.length)anim=requestAnimationFrame(loop);else{anim=null;cx.clearRect(0,0,cv.width,cv.height)}}
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
+
+/* ====================== NAVIGASI ====================== */
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');scrollTo(0,0)}
+function leaveGame(){stopTimer();hideSheet();if(audioEl)audioEl.pause()}
+function goMenu(){goMap()} // kompatibel dengan tombol lama
+function goMap(){
+  leaveGame();
+  const n=$('inName').value.trim();if(!n){show('s-home');toast('Tulis namamu dulu ya 😊');$('inName').focus();return}
+  const changed=n!==state.name||$('inKelas').value.trim()!==state.kelas;
+  state.name=n;state.kelas=$('inKelas').value.trim();store('j30_name',n);store('j30_kelas',state.kelas);
+  document.querySelectorAll('.uname').forEach(e=>e.textContent=n);
+  if(changed)state.progress=store(progKey())||{};
+  renderMap();show('s-map');sfx.tap();setTimeout(scrollToCurrent,350);
+  if(changed)loadProgress();
+}
+function openFree(){updateSurahCount();show('s-menu');sfx.tap()}
+function renderModes(){$('modes').innerHTML=MODES.map(m=>`<button class="mode" style="background:${m.bg};box-shadow:0 6px 0 rgba(0,0,0,.28)" onclick="startGame('${m.id}')">
+  <span class="ic">${m.ic}</span><b>${m.name}</b><small>${m.desc}</small></button>`).join('')}
+function bindSeg(id,key){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');state[key]=+b.dataset.v;store('j30_'+key,state[key]);sfx.tap()})}
+function setSeg(id,v){document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',+b.dataset.v===v))}
+function openQuit(){$('quitModal').classList.add('show')}
+function closeQuit(){$('quitModal').classList.remove('show')}
+function quitToBack(){closeQuit();leaveGame();if(state.level)goMap();else openFree()}
+
+/* ====================== PROGRES LEVEL ====================== */
+function progKey(){return 'j30_prog_'+(state.name+'|'+state.kelas).toLowerCase()}
+function starsOf(n){return +state.progress[n]||0}
+function unlocked(n){return n===1||starsOf(n-1)>=PASS_STARS}
+function passedLv(n){return starsOf(n)>=PASS_STARS}
+function currentLevel(){for(let n=1;n<=LEVELS.length;n++){if(!unlocked(n))return n-1;if(!passedLv(n))return n}return LEVELS.length}
+function totalStars(){let t=0;for(let n=1;n<=LEVELS.length;n++)t+=starsOf(n);return t}
+function myBadges(){return state.progress.b||[]}
+function saveProg(){store(progKey(),state.progress);api('saveProgress',{nama:state.name,kelas:state.kelas,stars:state.progress,badges:myBadges()}).catch(()=>{})}
+function loadProgress(){
+  api('getProgress',{nama:state.name,kelas:state.kelas}).then(p=>{
+    if(!p)return;let changed=false;
+    Object.keys(p).forEach(k=>{if(k!=='b'&&(+p[k]||0)>starsOf(k)){state.progress[k]=+p[k];changed=true}});
+    (p.b||[]).forEach(id=>{if(!myBadges().includes(id)){state.progress.b=myBadges().concat(id);changed=true}});
+    if(changed){store(progKey(),state.progress);if($('s-map').classList.contains('active'))renderMap()}
+  }).catch(()=>{});
+}
+
+/* ====================== WILAYAH PETA ======================
+   Peta dinaiki dari bawah (Taman) ke atas (Istana).
+   Di akhir tiap wilayah ada peti harta berisi lencana.            */
+const ZONES=[
+  {name:'Taman Hafalan',   ic:'🌷', from:1, to:3,  badge:'zone1', bg:'linear-gradient(0deg,#3fbf7f,#7ee0a1)',
+    deco:[['🌳',6,70],['🌷',86,20],['🦋',12,25],['🌼',90,78],['🌳',84,52],['🐞',4,45]]},
+  {name:'Hutan Ayat',      ic:'🌲', from:4, to:6,  badge:'zone2', bg:'linear-gradient(0deg,#1f8a5c,#2fae79)',
+    deco:[['🌲',4,20],['🌲',88,65],['🍄',8,80],['🦉',90,22],['🌲',82,42],['🐿️',6,52]]},
+  {name:"Gunung Muraja'ah",ic:'⛰️', from:7, to:9,  badge:'zone3', bg:'linear-gradient(0deg,#3d6fc4,#7aa6ea)',
+    deco:[['🏔️',4,62],['⛰️',86,78],['☁️',88,18],['🦅',8,22],['☁️',10,44],['🏔️',84,46]]},
+  {name:'Istana Juz 30',   ic:'🕌', from:10,to:10, badge:'king',  bg:'linear-gradient(0deg,#7b3fb8,#f2a93b)',
+    deco:[['🌙',8,20],['✨',88,25],['⭐',14,70],['✨',82,70]]}
+];
+const XS=[50,30,68,40,72,32,60,28,66,50]; // posisi horizontal (%) tiap level
+
+/* ====================== GELAR (berdasarkan bintang) ====================== */
+const RANKS=[
+  {min:0, ic:'🌱', name:'Santri Pemula'},
+  {min:5, ic:'📗', name:'Penghafal Muda'},
+  {min:10,ic:'⚔️', name:'Pejuang Ayat'},
+  {min:16,ic:'🌟', name:'Bintang Tahfidz'},
+  {min:22,ic:'🎖️', name:'Hafidz Cilik'},
+  {min:30,ic:'👑', name:'Hafidz Juz 30'}
+];
+function rankOf(st){let r=RANKS[0];RANKS.forEach(x=>{if(st>=x.min)r=x});return r}
+
+/* ====================== LENCANA ====================== */
+const BADGES=[
+  {id:'first',   ic:'👣', name:'Langkah Pertama', desc:'Lulus Level 1'},
+  {id:'perfect', ic:'💯', name:'Sempurna!',       desc:'Dapat 3 bintang di satu level'},
+  {id:'streak5', ic:'🔥', name:'Api Semangat',    desc:'Benar 5 kali berturut-turut'},
+  {id:'streak10',ic:'☄️', name:'Tak Terhentikan', desc:'Benar 10 kali berturut-turut'},
+  {id:'zone1',   ic:'🌷', name:'Penjaga Taman',   desc:'Lulus semua level Taman Hafalan'},
+  {id:'zone2',   ic:'🦉', name:'Penjelajah Hutan',desc:'Lulus semua level Hutan Ayat'},
+  {id:'listener',ic:'🎧', name:'Telinga Emas',    desc:'Lulus Level 7 (dengar murottal)'},
+  {id:'zone3',   ic:'🏔️', name:'Pendaki Gunung',  desc:"Lulus semua level Gunung Muraja'ah"},
+  {id:'flawless',ic:'💎', name:'Tanpa Cela',      desc:'Benar semua di level 6 ke atas'},
+  {id:'stars15', ic:'🌟', name:'Kolektor Bintang',desc:'Kumpulkan 15 bintang'},
+  {id:'king',    ic:'👑', name:'Raja Juz 30',     desc:'Lulus Level 10'},
+  {id:'stars30', ic:'🌌', name:'Bintang Penuh',   desc:'Kumpulkan semua 30 bintang'}
+];
+function earned(id){return myBadges().includes(id)}
+/** Cek lencana setelah permainan. ctx: {level, stars, pct, best}. Mengembalikan lencana yang baru didapat. */
+function checkBadges(ctx){
+  const got=[],give=id=>{if(!earned(id)&&!got.includes(id))got.push(id)};
+  if(passedLv(1))give('first');
+  if(ctx.level&&ctx.stars===3)give('perfect');
+  if(ctx.best>=5)give('streak5');
+  if(ctx.best>=10)give('streak10');
+  ZONES.forEach(z=>{let ok=true;for(let n=z.from;n<=z.to;n++)if(!passedLv(n))ok=false;if(ok)give(z.badge)});
+  if(passedLv(7))give('listener');
+  if(ctx.level>=6&&ctx.pct===100)give('flawless');
+  const t=totalStars();if(t>=15)give('stars15');if(t>=30)give('stars30');
+  if(got.length)state.progress.b=myBadges().concat(got);
+  return got.map(id=>BADGES.find(b=>b.id===id));
+}
+let awardQueue=[];
+function showAwards(list){awardQueue=awardQueue.concat(list);if(!$('award').classList.contains('show'))nextAward()}
+function nextAward(){
+  const b=awardQueue.shift();if(!b){$('award').classList.remove('show');return}
+  $('awIc').textContent=b.ic;$('awT1').textContent=b.t1||'LENCANA BARU!';$('awName').textContent=b.name;$('awDesc').textContent=b.desc;
+  const big=$('awIc');big.style.animation='none';void big.offsetWidth;big.style.animation='';
+  $('award').classList.add('show');sfx.win();confetti(160);
+}
+function openBadges(){
+  const have=myBadges().length;
+  $('bgCount').textContent=have+'/'+BADGES.length;$('bgBar').style.width=(have/BADGES.length*100)+'%';
+  $('badgeGrid').innerHTML=BADGES.map(b=>{const ok=earned(b.id);
+    return `<div class="badge ${ok?'':'no'}">${ok?'<span class="when">✓</span>':''}<div class="medal">${ok?b.ic:'🔒'}</div><b>${b.name}</b><small>${b.desc}</small></div>`}).join('');
+  show('s-badges');sfx.tap();
+}
+
+/* ====================== GAMBAR PETA ====================== */
+function renderMap(){
+  const cur=currentLevel(),st=totalStars(),rk=rankOf(st),nx=RANKS.find(r=>r.min>st);
+  // kartu pemain
+  $('pvInit').textContent=(state.name||'?').trim().charAt(0).toUpperCase();
+  $('pvRankIc').textContent=rk.ic;$('pvRank').textContent=rk.ic+' '+rk.name;
+  const lo=rk.min,hi=nx?nx.min:30;$('pvXp').style.width=(nx?(st-lo)/(hi-lo)*100:100)+'%';
+  $('pvXpTxt').textContent=st+' / 30 ⭐';$('pvNext').textContent=nx?`${nx.min-st} ⭐ lagi → ${nx.ic} ${nx.name}`:'Gelar tertinggi! 🎉';
+  $('pvLevel').textContent=cur;$('pvBadges').textContent=myBadges().length+'/'+BADGES.length;
+
+  // dunia: wilayah paling atas = Istana, paling bawah = Taman
+  let h='<svg class="road" id="road"></svg>';
+  ZONES.slice().reverse().forEach(z=>{
+    const zOpen=unlocked(z.from);let zDone=0;for(let n=z.from;n<=z.to;n++)if(passedLv(n))zDone++;
+    const full=zDone===z.to-z.from+1, bdg=BADGES.find(b=>b.id===z.badge);
+    h+=`<div class="zone ${zOpen?'':'zlocked'}" style="background:${z.bg}">`;
+    h+=z.deco.map(d=>`<span class="deco" style="left:${d[1]}%;top:${d[2]}%">${d[0]}</span>`).join('');
+    h+=`<div class="zbanner">${z.ic} ${z.name} <small>${zOpen?zDone+'/'+(z.to-z.from+1)+' lulus':'🔒 terkunci'}</small></div>`;
+    h+=`<div class="chest ${full?'open':'locked'}"><button onclick="openChest('${z.badge}',${full})"><div class="box">${full?bdg.ic:'🎁'}</div><div class="cap">${full?'Lencana: '+bdg.name:'Peti Harta'}</div></button></div>`;
+    for(let n=z.to;n>=z.from;n--){
+      const L=LEVELS[n-1],s=starsOf(n),lock=!unlocked(n),isCur=n===cur&&!lock&&!passedLv(n);
+      h+=`<div class="lrow"><div class="lvl ${lock?'locked':''} ${passedLv(n)?'done':''} ${isCur?'current':''}" data-n="${n}" style="--c:${L.c};left:${XS[n-1]}%" onclick="openLevel(${n})">
+        ${isCur?'<div class="pin '+(XS[n-1]>50?'l':'')+'">📍 '+esc((state.name||'Kamu').split(' ')[0])+' di sini</div>':''}
+        ${lock?'':`<div class="sarc">${[1,2,3].map(k=>k<=s?'<span>⭐</span>':'<span><i>⭐</i></span>').join('')}</div>`}
+        <div class="node">${lock?'🔒':L.ic}<span class="num">LV ${n}</span></div>
+        <div class="lname">${L.name}</div></div></div>`;
+    }
+    h+='</div>';
+  });
+  $('world').innerHTML=h;
+  requestAnimationFrame(drawRoad);
+}
+function drawRoad(){
+  const w=$('world');if(!w||!w.offsetParent)return;
+  const box=w.getBoundingClientRect(),pts=[];
+  for(let n=1;n<=LEVELS.length;n++){const el=w.querySelector(`.lvl[data-n="${n}"] .node`);if(!el)return;const r=el.getBoundingClientRect();
+    pts.push([r.left+r.width/2-box.left,r.top+r.height/2-box.top])}
+  const seg=(a,b)=>{const dy=(a[1]-b[1])/2;return `C ${a[0]} ${a[1]-dy} ${b[0]} ${b[1]+dy} ${b[0]} ${b[1]}`};
+  let d=`M ${pts[0][0]} ${pts[0][1]+60} L ${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++)d+=' '+seg(pts[i-1],pts[i]);
+  // jalur emas: sampai level yang sedang dimainkan
+  const cur=currentLevel();let g=`M ${pts[0][0]} ${pts[0][1]+60} L ${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<cur;i++)g+=' '+seg(pts[i-1],pts[i]);
+  const svg=$('road');svg.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);
+  svg.innerHTML=`<path d="${d}" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="30" stroke-linecap="round" transform="translate(0,5)"/>
+    <path d="${d}" fill="none" stroke="#f3e3bf" stroke-width="28" stroke-linecap="round"/>
+    <path d="${g}" fill="none" stroke="#ffc800" stroke-width="28" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>`;
+}
+addEventListener('resize',()=>{if($('s-map').classList.contains('active'))drawRoad()});
+function scrollToCurrent(){const el=document.querySelector('.lvl.current')||document.querySelector(`.lvl[data-n="${currentLevel()}"]`);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}
+function openChest(id,open){
+  const b=BADGES.find(x=>x.id===id),z=ZONES.find(x=>x.badge===id);
+  if(open){showAwards([b]);return}
+  toast(`🎁 Lulus semua level ${z.name} untuk membuka peti ini!`);sfx.no();
+}
+
+function kindNames(kinds){return kinds.map(k=>MODES.find(m=>m.id===k).name).join(', ')}
+function openLevel(n){
+  const L=LEVELS[n-1];
+  if(!unlocked(n)){toast(`🔒 Dapatkan ${PASS_STARS} bintang di Level ${n-1} dulu ya!`);sfx.no();return}
+  sfx.tap();
+  $('lvBox').innerHTML=`<div class="lvhead"><div class="node" style="background:${L.c}">${L.ic}</div><div><small>LEVEL ${n}</small><b>${L.name}</b></div></div>
+    <div class="rules">
+      <div class="wide"><span>Jenis soal</span>${kindNames(L.kinds)}</div>
+      <div class="wide"><span>Surat</span>${SURAH[L.to].latin} – ${SURAH[L.from].latin} (${L.to-L.from+1} surat)</div>
+      <div><span>Jumlah soal</span>${L.total} soal</div>
+      <div><span>Waktu</span>${L.time?'⏱ '+L.time+' detik':'Santai 😌'}</div>
+      <div><span>Nyawa</span>${L.hearts?'❤️'.repeat(L.hearts):'Tidak ada'}</div>
+      <div><span>Bantuan 50:50</span>${L.helps?L.helps+'×':'Tidak ada'}</div>
+      <div class="wide"><span>Kesempatan menjawab</span>${L.tries>1?'2× per soal':'Hanya 1× — hati-hati!'}</div>
+    </div>
+    <div style="font-weight:800;font-size:14px;margin-bottom:12px;color:#6b5a8a">🎯 Dapatkan minimal ${PASS_STARS} bintang (benar ≥60%) untuk membuka level berikutnya.</div>
+    <div class="row" style="display:flex;gap:10px"><button class="btn light" style="flex:1" onclick="$('lvModal').classList.remove('show')">Nanti</button>
+    <button class="btn ok" style="flex:2" onclick="$('lvModal').classList.remove('show');startLevel(${n})">MULAI LEVEL ${n}</button></div>`;
+  $('lvModal').classList.add('show');
+}
+
+/* ====================== PILIH SURAT (LATIHAN BEBAS) ====================== */
+function openSurah(){
+  $('surahGrid').innerHTML=JUZ30.slice().reverse().map(s=>`<div class="sp ${state.selected.has(s[0])?'on':''}" data-n="${s[0]}">
+    <div class="no">${s[0]}</div><div class="nm"><div class="lt">${esc(s[1])}</div><div class="ct">${s[5].length} ayat</div></div><div class="ar">${s[2]}</div></div>`).join('');
+  $('surahGrid').querySelectorAll('.sp').forEach(el=>el.onclick=()=>{el.classList.toggle('on');countSel();sfx.tap()});
+  countSel();show('s-surah');
+}
+function countSel(){$('selCount').textContent=$('surahGrid').querySelectorAll('.sp.on').length+' dipilih'}
+function presetSurah(a,b){$('surahGrid').querySelectorAll('.sp').forEach(el=>{const n=+el.dataset.n;el.classList.toggle('on',a>0&&n>=a&&n<=b)});countSel()}
+function saveSurah(){
+  const sel=[...$('surahGrid').querySelectorAll('.sp.on')].map(e=>+e.dataset.n);
+  if(sel.length<2){toast('Pilih minimal 2 surat ya 📖');return}
+  state.selected=new Set(sel);store('j30_surah',sel);updateSurahCount();show('s-menu');
+}
+function updateSurahCount(){const sel=[...state.selected].sort((a,b)=>b-a);
+  $('surahCount').textContent=sel.length+' surat • '+SURAH[sel[sel.length-1]].latin+' – '+SURAH[sel[0]].latin}
+
+/* ====================== PEMBUAT SOAL ====================== */
+function pool(){return state.cfg.surahs.map(n=>SURAH[n])}
+function allAyat(){const r=[];pool().forEach(s=>s.ayat.forEach((a,i)=>r.push({s,i,t:a[0],tr:a[1]})));return r}
+// ayat yang teksnya muncul lebih dari sekali (mis. Al-Kafirun 3 & 5) tidak dijadikan pemicu soal
+const TEXT_COUNT={};JUZ30.forEach(s=>s[5].forEach(a=>TEXT_COUNT[a[0]]=(TEXT_COUNT[a[0]]||0)+1));
+const ALL_TEXT=new Set(Object.keys(TEXT_COUNT));
+const unique=t=>TEXT_COUNT[t]===1;
+function distractAyat(correct,s,exclude){
+  const seen=new Set([correct,...exclude]),out=[];
+  const cand=[...shuffle(s.ayat.map(a=>a[0])),...shuffle(allAyat().filter(x=>x.s!==s).map(x=>x.t))];
+  for(const t of cand){if(out.length>=3)break;if(!seen.has(t)){seen.add(t);out.push(t)}}return out;
+}
+function otherSurahs(s){
+  const rest=pool().filter(x=>x!==s);
+  // level sulit: pilihan dari surat yang nomornya berdekatan sehingga lebih mirip
+  if(state.cfg.hard)return shuffle(rest.sort((a,b)=>Math.abs(a.no-s.no)-Math.abs(b.no-s.no)).slice(0,5)).slice(0,3);
+  return shuffle(rest).slice(0,3);
+}
+const GEN={
+  sambung(){for(let k=0;k<60;k++){const s=pick(pool());if(s.ayat.length<2)continue;
+    const i=rand(s.ayat.length-1),q=s.ayat[i][0],a=s.ayat[i+1][0];if(TEXT_COUNT[q]>1)continue;
+    return{type:'mc',kind:'Sambung Ayat',prompt:'Apa ayat selanjutnya?',ayah:q,ref:[s.no,i+1],answer:a,options:shuffle([a,...distractAyat(a,s,[q])]),
+      info:`${s.latin} ayat ${i+2}`,tr:s.ayat[i+1][1],play:[s.no,i+2]}}},
+  sebelum(){for(let k=0;k<60;k++){const s=pick(pool());if(s.ayat.length<2)continue;
+    const i=1+rand(s.ayat.length-1),q=s.ayat[i][0],a=s.ayat[i-1][0];if(TEXT_COUNT[q]>1)continue;
+    return{type:'mc',kind:'Ayat Sebelumnya',prompt:'Ayat apa yang dibaca <u>sebelum</u> ayat ini?',ayah:q,ref:[s.no,i+1],answer:a,options:shuffle([a,...distractAyat(a,s,[q])]),
+      info:`${s.latin} ayat ${i}`,tr:s.ayat[i-1][1],play:[s.no,i]}}},
+  tebak(){for(let k=0;k<60;k++){const s=pick(pool());const i=rand(s.ayat.length),t=s.ayat[i][0];if(!unique(t))continue;
+    const others=otherSurahs(s).map(x=>x.latin);
+    return{type:'mc',lat:true,kind:'Tebak Surat',prompt:'Ayat ini ada di surat apa?',ayah:t,ref:[s.no,i+1],answer:s.latin,options:shuffle([s.latin,...others]),
+      info:`QS. ${s.latin} (${s.no}) ayat ${i+1}`,tr:s.ayat[i][1],play:[s.no,i+1]}}},
+  dengar(){const q=GEN.tebak();if(!q)return q;return{...q,kind:'Dengar & Tebak',prompt:'Dengarkan bacaannya, lalu tebak suratnya!',audioOnly:true}},
+  lengkapi(){for(let k=0;k<80;k++){const s=pick(pool());const i=rand(s.ayat.length),t=s.ayat[i][0],w=words(t);if(w.length<3)continue;
+    const cand=w.map((x,j)=>j).filter(j=>w[j].replace(/[ً-ٰٟۖ-ۭ]/g,'').length>=3);if(!cand.length)continue;
+    const j=pick(cand),ans=w[j];
+    const bank=shuffle([...new Set([...s.ayat.flatMap(a=>words(a[0])),...allAyat().flatMap(x=>words(x.t))])]);const opts=[];
+    for(const b of bank){if(opts.length>=3)break;if(b===ans||opts.includes(b)||b.length<3)continue;const test=w.slice();test[j]=b;if(ALL_TEXT.has(test.join(' ')))continue;opts.push(b)}
+    if(opts.length<3)continue;
+    const shown=w.map((x,n)=>n===j?'<span class="blank">؟</span>':esc(x)).join(' ');
+    return{type:'mc',kind:'Lengkapi Ayat',prompt:'Kata apa yang hilang?',ayahHtml:shown,ref:[s.no,i+1],answer:ans,options:shuffle([ans,...opts]),short:true,
+      info:`QS. ${s.latin} ayat ${i+1}`,tr:s.ayat[i][1],play:[s.no,i+1]}}},
+  urutkan(){for(let k=0;k<60;k++){const s=pick(pool());if(s.ayat.length<3)continue;
+    const want=state.cfg.hard?4:(Math.random()<.5?4:3);const len=Math.min(s.ayat.length,want);const st=rand(s.ayat.length-len+1);const seg=s.ayat.slice(st,st+len).map(a=>a[0]);
+    if(new Set(seg).size<len)continue;
+    return{type:'order',kind:'Urutkan Ayat',prompt:`Urutkan ayat Surat ${s.latin} dari yang pertama!`,items:seg,lines:true,ref:[s.no,st+1],info:`QS. ${s.latin} ayat ${st+1}–${st+len}`,play:[s.no,st+1]}}},
+  susun(){for(let k=0;k<80;k++){const s=pick(pool());const i=rand(s.ayat.length),t=s.ayat[i][0],w=words(t);
+    const max=state.cfg.hard?9:7;if(w.length<3||w.length>max)continue;
+    return{type:'order',kind:'Susun Kata',prompt:`Susun kata menjadi ayat ${i+1} Surat ${s.latin}!`,items:w,ref:[s.no,i+1],info:`QS. ${s.latin} ayat ${i+1}`,tr:s.ayat[i][1],play:[s.no,i+1]}}}
+};
+function buildQuestions(kinds,n){
+  const list=[],used=new Set();
+  for(let k=0;list.length<n&&k<n*20;k++){const kind=kinds[list.length%kinds.length];const q=GEN[kind]();if(!q)continue;
+    const key=kind+JSON.stringify(q.ref);if(used.has(key))continue;used.add(key);list.push(q)}
+  return kinds.length>1?shuffle(list):list;
+}
+
+/* ====================== WAKTU ====================== */
+let tInt=null,tLeft=0,tFull=0;
+function qTime(q){const T=state.cfg.time;if(!T)return 0;return q.type==='order'?Math.round(T*1.5):T} // soal menyusun diberi waktu lebih
+function startTimer(q){stopTimer();const T=qTime(q);$('timer').classList.toggle('off',!T);if(!T)return;
+  tLeft=tFull=T;const bar=$('timerBar');bar.style.width='100%';bar.style.background='var(--ok)';
+  tInt=setInterval(()=>{tLeft-=.25;const p=Math.max(0,tLeft/T);bar.style.width=(p*100)+'%';bar.style.background=p>.5?'var(--ok)':p>.25?'var(--gold)':'var(--bad)';
+    if(tLeft<=0){stopTimer();timeUp()}},250)}
+function stopTimer(){if(tInt){clearInterval(tInt);tInt=null}}
+function speedPts(){return tFull?Math.round(400*Math.max(0,tLeft)/tFull):400}
+
+/* ====================== MULAI PERMAINAN ====================== */
+function startGame(mode){ // latihan bebas
+  if(!state.name){show('s-home');return}
+  state.level=0;state.mode=mode;
+  state.cfg={kinds:mode==='campur'?ALL6:[mode],surahs:[...state.selected],total:state.total,time:state.time,helps:2,hearts:0,tries:2};
+  runGame();
+}
+function startLevel(n){
+  $('lvModal').classList.remove('show');
+  const L=LEVELS[n-1];state.level=n;state.mode='level';
+  state.cfg={...L,surahs:range(L.from,L.to)};
+  runGame();
+}
+function runGame(){
+  Object.assign(state,{idx:0,score:0,correct:0,streak:0,best:0,helps:state.cfg.helps,hearts:state.cfg.hearts,dead:false});
+  state.qs=buildQuestions(state.cfg.kinds,state.cfg.total);
+  if(!state.qs.length){toast('Pilih lebih banyak surat untuk kuis ini 📖');return}
+  show('s-game');renderQ();sfx.tap();
+}
+function hud(){
+  $('hudQ').textContent=(state.level?'Lv'+state.level+' • ':'')+`${state.idx+1}/${state.qs.length}`;$('hudScore').textContent=state.score;
+  const st=$('hudStreak');st.textContent='🔥 '+state.streak;st.classList.toggle('on',state.streak>=2);
+  const h=$('hudHearts');h.style.display=state.cfg.hearts?'block':'none';
+  h.textContent='❤️'.repeat(Math.max(0,state.hearts))+'🤍'.repeat(Math.max(0,state.cfg.hearts-state.hearts));
+}
+function renderQ(){
+  const q=state.qs[state.idx];state.locked=false;state.tries=0;hideSheet();hud();
+  let h=`<div class="qarea"><div class="qtype">${q.kind}</div><div class="qtext">${q.prompt}</div>`;
+  if(q.type==='mc'){
+    if(q.audioOnly)h+=`<button class="bigplay" onclick="playAyah(${q.play[0]},${q.play[1]})" aria-label="Putar">▶</button>`;
+    else{h+=`<div class="ayah">${q.ayahHtml||esc(q.ayah)}</div>`;if(!q.ayahHtml)h+=`<button class="listen" onclick="playAyah(${q.ref[0]},${q.ref[1]},this)">🔊 Dengarkan</button>`}
+    h+=`</div><div class="answers ${q.lat||q.short?'grid2 grid4':''}">`+q.options.map((o,i)=>
+      `<button class="ans c${i} ${q.lat?'lat':''}" data-i="${i}" onclick="answerMC(this)"><span class="key">${i+1}</span>${esc(o)}</button>`).join('')+`</div>`;
+    if(state.cfg.helps)h+=`<div class="powerups"><button class="pu" id="helpBtn" onclick="useHelp()" ${state.helps?'':'disabled'}>✂️ 50:50 (${state.helps})</button></div>`;
+  }else{
+    state.built=[];state.shuf=shuffle(q.items.map((t,i)=>({t,i})));if(state.shuf.every((x,k)=>x.t===q.items[k]))state.shuf.reverse();
+    h+=`</div><div class="slot ${q.lines?'lines':''}" id="ansTray"></div>`;
+    h+=`<div class="pool ${q.lines?'lines':''}" id="srcTray">`+state.shuf.map((x,k)=>`<button class="tile c${k%4}" data-k="${k}" onclick="pickChip(this)">${esc(x.t)}</button>`).join('')+`</div>`;
+    h+=`<div class="order-actions"><button class="btn dark" onclick="undoChip()">↩ Hapus</button><button class="btn ok" id="checkBtn" onclick="checkOrder()" disabled>PERIKSA</button></div>`;
+  }
+  $('qbox').innerHTML=h;if(q.type==='order')drawAns();
+  startTimer(q);
+  if(q.audioOnly)setTimeout(()=>playAyah(q.play[0],q.play[1]),350);
+}
+function useHelp(){
+  if(state.helps<=0||state.locked)return;const q=state.qs[state.idx];
+  shuffle([...document.querySelectorAll('.ans')].filter(b=>q.options[b.dataset.i]!==q.answer&&!b.classList.contains('hide')&&!b.disabled)).slice(0,2).forEach(b=>b.classList.add('hide'));
+  state.helps--;$('helpBtn').textContent=`✂️ 50:50 (${state.helps})`;$('helpBtn').disabled=true;sfx.tap();
+}
+function answerMC(btn){
+  if(state.locked)return;const q=state.qs[state.idx];
+  if(q.options[btn.dataset.i]===q.answer){btn.classList.add('right');dimOthers(btn);good(q)}
+  else{btn.classList.add('wrong');btn.disabled=true;state.tries++;sfx.no();state.streak=0;hud();
+    if(state.tries>=state.cfg.tries){revealMC(q);bad(q,'Jawaban yang benar ditandai hijau')}
+    else toast('Belum tepat, coba sekali lagi! 💪')}
+}
+function revealMC(q){document.querySelectorAll('.ans').forEach(b=>{if(q.options[b.dataset.i]===q.answer){b.classList.add('right');b.classList.remove('hide');dimOthers(b)}})}
+function dimOthers(keep){document.querySelectorAll('.ans').forEach(b=>{b.disabled=true;if(b!==keep&&!b.classList.contains('wrong'))b.classList.add('dim')})}
+
+function pickChip(el){if(state.locked)return;const q=state.qs[state.idx];state.built.push(+el.dataset.k);el.classList.add('used');sfx.tap();drawAns();$('checkBtn').disabled=state.built.length!==q.items.length}
+function undoChip(){if(state.locked||!state.built.length)return;const k=state.built.pop();document.querySelector(`#srcTray .tile[data-k="${k}"]`).classList.remove('used');drawAns();$('checkBtn').disabled=true}
+function drawAns(final){const q=state.qs[state.idx];
+  const list=final?q.items:state.built.map(k=>state.shuf[k].t);
+  $('ansTray').innerHTML=list.length?list.map((t,n)=>`<div class="tile placed ${final?'ok':''}">${q.lines?`<span class="n">${n+1}</span>`:''}${esc(t)}</div>`).join('')
+    :'<span class="hint">Ketuk pilihan di bawah sesuai urutan 👇</span>'}
+function checkOrder(){
+  if(state.locked)return;const q=state.qs[state.idx];
+  if(state.built.every((k,n)=>state.shuf[k].t===q.items[n])){drawAns(true);good(q);return}
+  state.tries++;sfx.no();state.streak=0;hud();const tr=$('ansTray');tr.classList.remove('shake');void tr.offsetWidth;tr.classList.add('shake');
+  if(state.tries>=state.cfg.tries){drawAns(true);document.querySelectorAll('#srcTray .tile').forEach(c=>c.classList.add('used'));bad(q,'Ini urutan yang benar, ayo dihafal lagi')}
+  else{toast('Urutannya belum tepat, coba lagi! 💪');state.built=[];document.querySelectorAll('#srcTray .tile').forEach(c=>c.classList.remove('used'));drawAns();$('checkBtn').disabled=true}
+}
+function timeUp(){
+  if(state.locked)return;const q=state.qs[state.idx];state.streak=0;hud();sfx.no();
+  if(q.type==='mc'){revealMC(q)}else{drawAns(true);document.querySelectorAll('#srcTray .tile').forEach(c=>c.classList.add('used'))}
+  bad(q,'Waktu habis! Ini jawaban yang benar','mid','⏰ Waktu habis');
+}
+function good(q){
+  stopTimer();state.locked=true;state.correct++;state.streak++;state.best=Math.max(state.best,state.streak);
+  let pts=state.tries===0?600+speedPts():300;const bonus=state.streak>=3?100:0;pts+=bonus+(state.level?state.level*20:0);state.score+=pts;hud();
+  sfx.ok();confetti(state.streak>=3?120:70);
+  showSheet('ok',`${pick(PRAISE)}<span class="pts">+${pts}</span>`,`${bonus?'🔥 Bonus beruntun +100 • ':''}📖 ${q.info}${q.tr?' — “'+esc(q.tr)+'”':''}`,q);
+}
+function bad(q,txt,cls='bad',title='Belum tepat'){
+  stopTimer();state.locked=true;
+  if(state.cfg.hearts){state.hearts--;hud();if(state.hearts<=0){state.dead=true;title='💔 Nyawa habis!'}else title+=' • nyawa −1'}
+  showSheet(cls,title,`${txt}. 📖 ${q.info}${q.tr?' — “'+esc(q.tr)+'”':''}`,q)}
+function showSheet(cls,title,sub,q){
+  const s=$('sheet');s.className='sheet '+cls;$('sheetMsg').innerHTML=`<b>${title}</b><span>${sub}</span>`;
+  $('sheetListen').onclick=function(){playAyah(q.play[0],q.play[1],this)};$('sheetListen').textContent='🔊 Dengar';
+  $('sheetNext').textContent=(state.dead||state.idx>=state.qs.length-1)?'Lihat Hasil →':'Lanjut →';
+  s.classList.add('show');
+}
+function hideSheet(){$('sheet').classList.remove('show')}
+function nextQ(){if(audioEl)audioEl.pause();hideSheet();if(state.dead){endGame();return}state.idx++;if(state.idx>=state.qs.length)endGame();else renderQ()}
+
+/* ====================== HASIL ====================== */
+function endGame(){
+  stopTimer();hideSheet();
+  const n=state.qs.length,pct=Math.round(state.correct/n*100);
+  let stars=pct>=90?3:pct>=60?2:pct>=30?1:0;if(state.dead)stars=Math.min(stars,1);
+  const L=state.level?LEVELS[state.level-1]:null,passed=L&&stars>=PASS_STARS;
+  const modeName=L?`Petualangan Lv ${state.level}`:MODES.find(m=>m.id===state.mode).name;
+
+  $('resTitle').textContent=state.dead?'Nyawa Habis 💔':L?(passed?`Level ${state.level} Lulus! 🎉`:`Level ${state.level} Belum Lulus`)
+    :stars===3?'MasyaAllah, Luar Biasa! 🏆':stars===2?'Hebat, Hampir Sempurna!':'Bagus, Terus Berlatih!';
+  $('ring').style.setProperty('--p',pct);$('resPct').textContent=pct+'%';
+  $('stScore').textContent=state.score;$('stOk').textContent=state.correct;$('stBad').textContent=Math.min(n,state.idx+1)-state.correct;$('stStreak').textContent=state.best;
+  const nm=`<b>${esc(state.name)}</b>`;
+  $('resMsg').innerHTML=state.dead?`Tidak apa-apa, ${nm}! Muraja'ah dulu surat-suratnya, lalu coba lagi ya 💪`
+    :stars===3?`Barakallahu fiik, ${nm}! Hafalanmu sangat kuat 💚`
+    :stars===2?`Bagus sekali, ${nm}! Muraja'ah sebentar lagi, pasti dapat 3 bintang ⭐`
+    :`Semangat, ${nm}! Dengarkan lagi bacaan suratnya, lalu coba main lagi ya 🌈`;
+
+  // progres level
+  const un=$('resUnlock');un.style.display='none';
+  if(L){
+    var before=starsOf(state.level);
+    if(stars>before)state.progress[state.level]=stars;
+    if(passed&&before<PASS_STARS&&state.level<LEVELS.length){const N=LEVELS[state.level];un.innerHTML=`🔓 Level ${state.level+1} “${N.name}” ${N.ic} terbuka!`;un.style.display='block'}
+    else if(passed&&state.level===LEVELS.length&&before<PASS_STARS){un.innerHTML='👑 Kamu menamatkan semua level Juz 30! MasyaAllah!';un.style.display='block'}
+    else if(!passed){un.innerHTML=`🎯 Butuh ${PASS_STARS} bintang (benar ≥60%) untuk lulus level ini`;un.style.display='block';un.style.background='#fff'}
+    if(passed)un.style.background='';
+  }
+  // lencana & gelar baru
+  const rankBefore=rankOf(totalStars()-(L&&stars>before?stars-before:0));
+  const newB=checkBadges({level:state.level,stars,pct,best:state.best});
+  const rankNow=rankOf(totalStars());
+  if(rankNow!==rankBefore)newB.push({ic:rankNow.ic,name:rankNow.name,desc:'Gelar barumu! Terus kumpulkan bintang ⭐',t1:'GELAR BARU!'});
+  if((L&&stars>before)||newB.length)saveProg();
+  if(newB.length)setTimeout(()=>showAwards(newB),1400+stars*300);
+  const acts=$('resActions');
+  if(L){
+    const nextBtn=passed&&state.level<LEVELS.length?`<button class="btn ok full" onclick="startLevel(${state.level+1})">LEVEL ${state.level+1} →</button>`:'';
+    acts.innerHTML=nextBtn+`<button class="btn ${nextBtn?'dark':'ok full'}" onclick="startLevel(${state.level})">🔁 Ulangi Level</button>
+      <button class="btn ${nextBtn?'light':'dark'}" onclick="goMap()">🗺️ Peta</button>${nextBtn?'':'<button class="btn light" onclick="showLeaderboard()">🏆 Juara</button>'}`;
+  }else{
+    acts.innerHTML=`<button class="btn ok full" onclick="startGame(state.mode)">MAIN LAGI</button>
+      <button class="btn dark" onclick="openFree()">Kuis Lain</button><button class="btn light" onclick="showLeaderboard()">🏆 Juara</button>`;
+  }
+
+  const sp=$('resStars').children;[...sp].forEach(s=>s.classList.remove('on'));show('s-result');
+  for(let i=0;i<stars;i++)setTimeout(()=>{sp[i].classList.add('on');tone([660+i*200],.15,'triangle')},300+i*300);
+  setTimeout(()=>{if(state.dead||(L&&!passed))sfx.lose();else{sfx.win();confetti(passed?220:150)}},300+stars*300);
+
+  const rec={nama:state.name,kelas:state.kelas,mode:modeName,skor:state.score,benar:state.correct,total:n,bintang:stars,
+    surat:state.cfg.surahs.slice().sort((a,b)=>a-b).map(x=>SURAH[x].latin).join(', ')};
+  $('resSaved').textContent='Menyimpan skor...';
+  api('saveScore',rec).then(()=>$('resSaved').textContent='✅ Skor tersimpan di Papan Juara').catch(()=>$('resSaved').textContent='Skor belum bisa disimpan');
+}
+
+/* ====================== PAPAN JUARA ====================== */
+function showLeaderboard(){
+  const cur=document.querySelector('.screen.active').id;if(cur!=='s-lb')state.lbFrom=cur;
+  const opts=[{id:'semua',name:'Semua'},{id:'Petualangan',name:'🗺️ Petualangan'}].concat(MODES.map(m=>({id:m.name,name:m.ic+' '+m.name})));
+  $('segLb').innerHTML=opts.map(o=>`<button class="${o.id===state.lbMode?'on':''}" data-m="${esc(o.id)}">${esc(o.name)}</button>`).join('');
+  $('segLb').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.lbMode=b.dataset.m;showLeaderboard()});
+  $('lbBody').innerHTML='<div class="empty">⏳ Memuat...</div>';show('s-lb');
+  api('getLeaderboard',state.lbMode).then(rows=>{
+    if(!rows||!rows.length){$('lbBody').innerHTML='<div class="empty">Belum ada juara.<br>Ayo jadi yang pertama! 🚀</div>';return}
+    const ini=r=>esc(String(r.nama||'?').trim().charAt(0).toUpperCase());
+    const pod=(r,p)=>r?`<div class="pod p${p}"><div class="av">${ini(r)}</div><div class="nm">${esc(r.nama)}</div><div class="sc">${r.skor}</div><div class="blk">${p}</div></div>`:'<div></div>';
+    let h=`<div class="podium">${pod(rows[1],2)}${pod(rows[0],1)}${pod(rows[2],3)}</div>`;
+    h+=rows.slice(3).map((r,i)=>`<div class="lbrow"><div class="rk">${i+4}</div><div class="nm">${esc(r.nama)}${r.kelas?' • '+esc(r.kelas):''}<small>${esc(r.mode)} • ${'⭐'.repeat(r.bintang||0)}</small></div><div class="sc">${r.skor}</div></div>`).join('');
+    $('lbBody').innerHTML=h;
+  }).catch(()=>$('lbBody').innerHTML='<div class="empty">Papan juara belum bisa dimuat 🙈</div>');
+}
+function backFromLb(){show(state.lbFrom||'s-home')}
+
+/* ====================== JEMBATAN KE GOOGLE APPS SCRIPT ======================
+   Di Apps Script: memanggil fungsi server (Code.gs) lewat google.script.run.
+   Di luar Apps Script (pratinjau): disimpan di browser (localStorage).       */
+function matchMode(rec,mode){return mode==='semua'||rec.mode===mode||(mode==='Petualangan'&&String(rec.mode).indexOf('Petualangan')===0)}
+function api(fn,arg){
+  if(window.google&&google.script&&google.script.run)
+    return new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](arg));
+  return new Promise(res=>{const all=store('j30_scores')||[];
+    if(fn==='saveScore'){all.push({...arg,waktu:new Date().toISOString()});store('j30_scores',all);res(true)}
+    else if(fn==='getLeaderboard'){const best={};all.filter(r=>matchMode(r,arg)).forEach(r=>{const k=(r.nama+'|'+r.kelas+'|'+r.mode).toLowerCase();if(!best[k]||best[k].skor<r.skor)best[k]=r});
+      res(Object.values(best).sort((a,b)=>b.skor-a.skor).slice(0,10))}
+    else res(null); // progres sudah tersimpan di localStorage
+  });
+}
+
+/* ====================== MULAI ====================== */
+(function init(){
+  renderModes();bindSeg('segQ','total');bindSeg('segT','time');
+  const n=store('j30_name'),k=store('j30_kelas'),s=store('j30_surah'),tt=store('j30_total'),tm=store('j30_time');
+  if(n)$('inName').value=n;if(k)$('inKelas').value=k;if(s&&s.length)state.selected=new Set(s);
+  if(tt!=null){state.total=tt;setSeg('segQ',tt)}if(tm!=null){state.time=tm;setSeg('segT',tm)}
+  $('inName').addEventListener('keydown',e=>{if(e.key==='Enter')$('inKelas').focus()});
+  $('inKelas').addEventListener('keydown',e=>{if(e.key==='Enter')goMap()});
+})();
+</script>
+</body>
+</html>
